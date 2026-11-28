@@ -12,11 +12,17 @@ Web tĩnh (GitHub Pages) cho đội BVI, FarmBase. Tách riêng khỏi BVI Đi�
 | `cam-nang-ban-hang.html` | Sales, quản lý follow khách | Chọn tên |
 | `cam-nang-marketing.html` | Marketing: 8 mảng làm song song, giám đốc giám sát | Chọn tên |
 | `ket-qua.html` | Giám đốc: ma trận, đánh giá sơ bộ, từng người, chấm và nhận xét | Mã PIN |
+| `bangtinh.html` | Bảng tính giá thành, giá bán, lãi lỗ dịch vụ MSVT, TXNG (riêng, không gắn link ở trang chủ) | Mã PIN riêng |
 
 ## Không dùng cơ sở dữ liệu
 - Nhân sự chọn tên, làm phiếu (tự lưu trên điện thoại của họ), bấm Gửi phiếu. Trang nén phiếu thành một đường link `ket-qua.html#r=…` để gửi cho giám đốc qua Zalo.
 - Giám đốc mở link (hoặc dán nhiều link vào ô Thêm phiếu) ở trang `ket-qua.html`, nhập mã PIN. Phiếu và nhận xét lưu trong trình duyệt của máy đó (localStorage). Đổi máy hoặc xóa dữ liệu trình duyệt thì dùng nút Tải bản sao lưu / Mở bản sao lưu.
 - Mã PIN chỉ lưu dạng băm SHA-256 trong `assets/dg-admin.js` (`PIN_SHA`). Đổi PIN: tính `printf %s 'PIN_MOI' | sha256sum` rồi thay giá trị. PIN chỉ khóa giao diện; dữ liệu không nằm trên máy chủ nào.
+
+## Bảng tính giá thành (`bangtinh.html`)
+- Toàn bộ nội dung trang được mã hóa AES-256-GCM bằng khóa sinh từ mã PIN (PBKDF2-SHA256, 600.000 vòng). Mã nguồn công khai chỉ chứa dữ liệu đã mã hóa; không có PIN hay băm PIN trong repo.
+- Số liệu người dùng sửa lưu trong trình duyệt của máy đó (localStorage), không gửi lên máy chủ. Dùng nút Lưu bản ghi / Mở bản ghi để chuyển máy.
+- Cập nhật: dựng lại file từ bản HTML gốc rồi mã hóa với PIN (đặt qua biến môi trường khi chạy, không ghi vào file).
 
 ## Bật web
 Settings › Pages › Deploy from branch `main`, thư mục `/`. Địa chỉ: https://sfportal.github.io/web-elearning-noi-bo/
