@@ -9,6 +9,7 @@ Web tĩnh (GitHub Pages) cho đội BVI, FarmBase. Tách riêng khỏi BVI Đi�
 | `danh-gia.html` | Nhân sự làm phiếu tự đánh giá (đợt 11/2026) | Chọn tên |
 | `danh-gia.html?xem-thu` | Xem thử phiếu, không lưu | Không |
 | `quy-trinh.html` | Mọi người: danh sách cẩm nang | Không |
+| `chinh-sach-thuong-phat.html` | Mọi người: chính sách thưởng phạt dự kiến, tính thử, tự tính thu nhập | Không |
 | `cam-nang-ban-hang.html` | Sales, quản lý follow khách | Chọn tên |
 | `cam-nang-marketing.html` | Marketing: 8 mảng làm song song, giám đốc giám sát | Chọn tên |
 | `ket-qua.html` | Giám đốc: ma trận, đánh giá sơ bộ, từng người, chấm và nhận xét | Mã PIN |

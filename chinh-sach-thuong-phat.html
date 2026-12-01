@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chính sách thưởng phạt dự kiến · BVI</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--g:#1f6f43;--g2:#e8f3ec;--line:#d6dbd8;--txt:#1d2520;--mut:#5f6b64;--red:#b3261e;--amb:#8a5a00}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:#f6f8f7;font-size:14px}
+header{background:var(--g);color:#fff;padding:14px 22px 0}header h1{margin:0;font-size:19px}header p{margin:4px 0 10px;opacity:.85;font-size:13px}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:transparent;border:0;color:#d7eadf;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;border-radius:8px 8px 0 0}
+nav button.on{background:#f6f8f7;color:var(--g)}
+main{max-width:1300px;margin:0 auto;padding:16px}.tab{display:none}.tab.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+.card h2{font-size:15px;margin:0 0 4px;color:var(--g)}.card .sub{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 16px}
+label{display:flex;flex-direction:column;font-size:12.5px;color:var(--mut);gap:3px}
+input,select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;color:var(--txt);background:#fffef3}
+input[type=checkbox]{width:16px;height:16px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button.b{font:inherit;border:1px solid var(--g);background:#fff;color:var(--g);padding:6px 12px;border-radius:6px;cursor:pointer}
+button.kb{font:inherit;text-align:left;border:1px solid var(--line);background:#fff;padding:8px 12px;border-radius:8px;cursor:pointer;min-width:200px;flex:1}
+button.kb b{display:block;color:var(--g)}button.kb small{color:var(--mut)}button.kb.on{border-color:var(--g);background:var(--g2)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 7px;text-align:right;white-space:nowrap}
+th{background:var(--g2);font-weight:600;color:#234}td.l,th.l{text-align:left}
+td input{width:100%;min-width:72px;padding:4px 6px;text-align:right}td input.t{text-align:left;min-width:80px}
+tfoot td{font-weight:700;background:#fafbfa}tr.hl td{background:#f2f8f4;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:8px;padding:10px 12px}.kpi b{display:block;font-size:20px;margin-top:3px}.kpi small{color:var(--mut)}
+.kpi.main{border-color:var(--g);background:var(--g2)}
+.ok{color:var(--g);font-weight:600}.no{color:var(--red);font-weight:600}.warn{color:var(--amb)}
+.note{font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.55}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:600}.badge.ok{background:#e3f2e8}.badge.no{background:#fbe5e3}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(390px,1fr));gap:12px;margin-top:12px}.th section{border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.th h3{font-size:13px;margin:2px 0 6px;color:var(--g)}.th table td{font-size:12.5px;padding:3px 4px;white-space:normal}.th table td:last-child{font-weight:600}
+details{border-top:1px solid var(--line);padding:4px 0}details summary{cursor:pointer;color:var(--g);font-weight:600;padding:4px 0}details li{margin:2px 0;font-size:13px}
+.bar{height:12px;background:#eef1ef;border-radius:6px;position:relative;margin:8px 0 2px}.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--g);border-radius:6px}.bar s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--red)}
+.pol h3{color:var(--g);font-size:15px;margin:18px 0 6px}.pol table{margin:6px 0 10px}.pol td,.pol th{white-space:normal;text-align:left}.pol p,.pol li{line-height:1.6}
+.sec{font-weight:700;color:var(--g);margin:14px 0 6px;font-size:13.5px;grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:3px}
+@media print{header nav,button,.noprint{display:none!important}.tab{display:block!important}body{background:#fff}.card{break-inside:avoid}}
+</style></head><body>
+<header><a href="quy-trinh.html" style="color:#cfe8d8;font-size:13px;text-decoration:none">← Quy trình nội bộ</a><h1>Thu nhập phát sinh tháng – đội dự án mã vùng trồng và truy xuất nguồn gốc</h1>
+<p>Chỉ tính phần phát sinh ngoài lương cơ bản (thưởng, hoa hồng, tăng ca). Tiền tính trên thực thu chưa VAT. Số liệu tự lưu trên trình duyệt này.</p>
+<nav><button data-tab="t1" class="on">1. Kết quả và kịch bản</button><button data-tab="t2">2. Nhập số liệu tháng</button><button data-tab="t3">3. Mức thưởng (tham số)</button><button data-tab="t5">4. Tự tính thu nhập của tôi</button><button data-tab="t4">5. Chính sách</button><button data-tab="t6">6. Chính sách phạt</button></nav></header>
+<main>
+<!-- TAB 1 -->
+<section class="tab on" id="t1">
+<div class="card"><h2>Chọn kịch bản mẫu</h2><p class="sub">Bấm để nạp số liệu mẫu, sau đó có thể sửa ở trang 2. Mức thưởng ở trang 3 giữ nguyên.</p>
+<div class="row" id="kbs"></div></div>
+<div class="card"><h2>Kết quả tháng</h2><p class="sub" id="dieuKien"></p>
+<div class="kpis" id="kpis"></div>
+<div style="margin-top:12px"><b>Phát sinh so với doanh thu</b> <span class="note" id="barTxt"></span><div class="bar" id="bar"><i></i><s></s></div>
+<div class="note">Thanh xanh: phát sinh thực tế. Vạch đỏ: biên tối đa tháng này (nếu mọi điều kiện đều đạt, mọi hợp đồng có người bán và người giới thiệu, tăng ca đủ trần).</div></div>
+<div class="th" id="tongHop"></div></div>
+<div class="card"><h2>Phát sinh từng người</h2><p class="sub">Bấm tên để xem công thức từng con số.</p><div class="tbl"><table id="kq"></table></div><div id="congThuc" style="margin-top:10px"></div></div>
+<div class="card"><h2>So sánh các kịch bản (theo mức thưởng hiện tại)</h2><div class="tbl"><table id="ss"></table></div>
+<div class="note">Biên tối đa theo tỷ lệ: hợp đồng MVT tối đa <b id="bM"></b>, hợp đồng TXNG tối đa <b id="bT"></b> doanh thu (chưa kể các khoản tính theo số lượng như thưởng mã, sự kiện, marketing, tiền quản lý, tăng ca).</div></div>
+<div class="row noprint"><button class="b" id="btnCsv">Xuất CSV</button><button class="b" id="btnPrint">In / lưu PDF</button><button class="b" id="btnReset">Về mặc định</button></div>
+</section>
+<!-- TAB 2 -->
+<section class="tab" id="t2">
+<div class="card"><h2>Số liệu chung của tháng</h2><p class="sub">Ô vàng là ô nhập. Kết quả ở trang 1 cập nhật ngay.</p><div class="grid" id="thang"></div></div>
+<div class="card"><h2>Số liệu từng người</h2><div class="tbl"><table id="ns"></table></div>
+<div class="row" style="margin-top:8px"><button class="b" id="btnAdd">+ Thêm người</button></div>
+<div class="note"><b>Task đỏ, vàng:</b> lấy từ hệ thống quản lý công ty theo deadline đã thống nhất. <b>Bán MVT, Bán TXNG:</b> thực thu chưa VAT của hợp đồng người đó trực tiếp bán (ai bán cũng được). <b>Giới thiệu:</b> thực thu của khách người đó giới thiệu, chốt trong 30 ngày bảo lưu. <b>Không tính DS nhóm:</b> tích cho Uy. <b>Số báo giá:</b> chỉ cần cho Sales. <b>Tăng ca:</b> số buổi 4 giờ hợp lệ, tối đa 4 buổi/tháng.</div></div>
+</section>
+<!-- TAB 3 -->
+<section class="tab" id="t3"><div class="card"><h2>Mức thưởng và điều kiện</h2><p class="sub">Đổi mức nào thì kết quả và trang Chính sách cập nhật theo.</p><div class="grid" id="ts"></div></div></section>
+<!-- TAB 5 -->
+<section class="tab" id="t5">
+<div class="card"><h2>Tự tính thu nhập phát sinh của tôi</h2><p class="sub">Nhập số của bạn và số chung của nhóm trong tháng. Mức thưởng lấy theo trang 3. Kết quả là số trước thuế TNCN, không gồm lương cơ bản.</p>
+<div class="grid" id="meForm"></div></div>
+<div class="card"><h2 id="meTitle">Kết quả của tôi</h2><div class="kpis" id="meKpis"></div><div class="tbl" style="margin-top:10px"><table id="meTbl"></table></div>
+<p class="sub" style="margin-top:12px"><b>Cách tính từng khoản</b></p><ul id="meCT"></ul><div class="note" id="meNote"></div></div>
+</section>
+<!-- TAB 4 -->
+<section class="tab" id="t4"><div class="card pol" id="pol"></div></section>
+<section class="tab" id="t6"><div class="card pol"><h3
+id="chính-sách-phạt-kỷ-luật-lao-động-và-đánh-giá-hoàn-thành-công-việc">Chính
+sách phạt: kỷ luật lao động và đánh giá hoàn thành công việc</h3>
+<p>Theo Bộ luật Lao động 2019 và Nghị định 145/2020/NĐ-CP. Áp dụng sau
+khi đưa vào nội quy lao động (hoặc hợp đồng lao động) và phổ biến cho
+nhân sự; nên nhờ luật sư rà trước khi ban hành.</p>
+<h3 id="tóm-tắt">Tóm tắt</h3>
+<p>Phương án có hai đường xử lý riêng, không trộn vào nhau:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Đường 1: Kỷ luật lao động</th>
+<th>Đường 2: Không hoàn thành KPI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Áp dụng khi</td>
+<td>Vi phạm nội quy (trễ task, khai khống, tiết lộ dữ liệu, bỏ
+việc…)</td>
+<td>Làm không đạt chỉ tiêu công việc, dù không vi phạm nội quy</td>
+</tr>
+<tr class="even">
+<td>Căn cứ</td>
+<td>Điều 117 đến 127 BLLĐ 2019; Điều 69 đến 72 NĐ 145/2020</td>
+<td>Điểm a khoản 1 Điều 36 BLLĐ 2019</td>
+</tr>
+<tr class="odd">
+<td>Công cụ</td>
+<td>Thang 6 mức: nhắc nhở → văn bản → khiển trách → kéo dài nâng lương →
+cách chức → sa thải</td>
+<td>Quy chế đánh giá: đánh giá tháng bằng văn bản; 3 tháng liền không
+đạt thì đơn phương chấm dứt hợp đồng, có báo trước</td>
+</tr>
+<tr class="even">
+<td>Kết thúc nặng nhất</td>
+<td>Sa thải, không trợ cấp thôi việc, chỉ trong 4 nhóm trường hợp của
+Điều 125</td>
+<td>Chấm dứt hợp đồng, báo trước 45 ngày, 30 ngày hoặc 3 ngày làm việc
+tùy loại hợp đồng; có trợ cấp thôi việc nếu đủ điều kiện</td>
+</tr>
+</tbody>
+</table>
+<p>Lý do phải tách: <strong>không đạt KPI không phải căn cứ sa
+thải</strong>. Nếu sa thải vì KPI thì công ty bị coi là chấm dứt hợp
+đồng trái luật (Điều 41): phải nhận lại người lao động, trả lương những
+ngày không được làm việc, cộng thêm ít nhất 2 tháng lương.</p>
+<p>Ba nguyên tắc luật bắt buộc:</p>
+<ol type="1">
+<li><strong>Không phạt tiền, không cắt lương</strong> thay cho kỷ luật
+(khoản 2 Điều 127). Việc không chi thưởng khi không đạt điều kiện thưởng
+(ví dụ từ 5 task đỏ mất thưởng chung) vẫn hợp lệ, vì đó là điều kiện của
+quy chế thưởng chứ không phải hình thức phạt.</li>
+<li><strong>Chỉ kỷ luật hành vi đã ghi trong nội quy lao động</strong>,
+hợp đồng lao động hoặc luật (khoản 3 Điều 127). Nội quy phải được ban
+hành và phổ biến trước khi áp dụng.</li>
+<li><strong>Mỗi hành vi chỉ áp dụng một hình thức kỷ luật</strong>
+(khoản 5 Điều 122). Nếu một lúc có nhiều hành vi, áp hình thức cao nhất
+ứng với hành vi nặng nhất.</li>
+</ol>
+<h3 id="thang-6-mức">1. Thang 6 mức</h3>
+<p>Mức 1 và 2 là biện pháp quản lý, không phải hình thức kỷ luật theo
+luật, nên không cần họp xử lý. Dù vậy vẫn phải lưu lại để làm chứng cứ
+cho các mức sau. Mức 3 đến 6 là bốn hình thức kỷ luật của Điều 124 và
+phải làm đúng trình tự ở mục 3.</p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+<col style="width: 16%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Mức</th>
+<th>Hình thức</th>
+<th>Tính chất</th>
+<th>Người quyết định</th>
+<th>Hồ sơ cần có</th>
+<th>Tự xóa sau</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Nhắc nhở (hệ thống báo vàng, tin nhắn)</td>
+<td>Quản lý</td>
+<td>Hệ thống, quản lý trực tiếp</td>
+<td>Lịch sử trên hệ thống</td>
+<td>Hết tháng</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Nhắc nhở bằng văn bản</td>
+<td>Quản lý, là chứng cứ cho mức sau</td>
+<td>Quản lý trực tiếp</td>
+<td>Văn bản nhắc nhở có chữ ký hoặc xác nhận đã nhận; có thể kèm kế
+hoạch cải thiện 30 ngày</td>
+<td>3 tháng không tái phạm</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><strong>Khiển trách</strong></td>
+<td>Kỷ luật (Điều 124)</td>
+<td>Giám đốc hoặc người được ủy quyền</td>
+<td>Biên bản họp, quyết định kỷ luật</td>
+<td>3 tháng (Điều 126)</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><strong>Kéo dài thời hạn nâng lương tối đa 6 tháng</strong></td>
+<td>Kỷ luật</td>
+<td>Giám đốc</td>
+<td>Như trên</td>
+<td>6 tháng (Điều 126)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td><strong>Cách chức</strong> (chỉ người giữ chức vụ quản lý)</td>
+<td>Kỷ luật</td>
+<td>Giám đốc</td>
+<td>Như trên</td>
+<td>3 năm (Điều 126)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td><strong>Sa thải</strong> (chỉ trường hợp Điều 125)</td>
+<td>Kỷ luật</td>
+<td>Giám đốc</td>
+<td>Như trên</td>
+<td>Chấm dứt hợp đồng, không trợ cấp thôi việc</td>
+</tr>
+</tbody>
+</table>
+<p>Tái phạm trong thời gian chưa được xóa kỷ luật thì xử lý ở mức cao
+hơn. Người bị khiển trách hoặc kéo dài nâng lương mà đã chấp hành được
+một nửa thời gian và có tiến bộ có thể được xét giảm thời hạn (khoản 2
+Điều 126).</p>
+<p><strong>Sa thải chỉ được áp dụng trong các trường hợp sau (Điều
+125):</strong></p>
+<ul>
+<li>Trộm cắp, tham ô, đánh bạc, cố ý gây thương tích, sử dụng ma túy tại
+nơi làm việc.</li>
+<li>Tiết lộ bí mật kinh doanh, bí mật công nghệ, xâm phạm quyền sở hữu
+trí tuệ của công ty; gây thiệt hại đặc biệt nghiêm trọng hoặc đe dọa gây
+thiệt hại đặc biệt nghiêm trọng về tài sản, lợi ích của công ty; quấy
+rối tình dục tại nơi làm việc theo nội quy.</li>
+<li>Tái phạm hành vi đã bị kỷ luật kéo dài thời hạn nâng lương hoặc cách
+chức khi chưa được xóa kỷ luật.</li>
+<li>Tự ý bỏ việc 5 ngày cộng dồn trong 30 ngày, hoặc 20 ngày cộng dồn
+trong 365 ngày, không có lý do chính đáng.</li>
+</ul>
+<h3 id="hành-vi-và-mức-xử-lý">2. Hành vi và mức xử lý</h3>
+<p>Bảng này cần đưa vào nội quy lao động trước khi áp dụng.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Hành vi</th>
+<th>Lần đầu</th>
+<th>Tái phạm</th>
+<th>Nặng hơn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Task vàng (quá deadline chưa cập nhật)</td>
+<td>Mức 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>3 đến 4 task đỏ trong tháng</td>
+<td>Mức 2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Từ 5 task đỏ trong tháng</td>
+<td>Mất thưởng chung (điều kiện thưởng) + mức 2, kế hoạch cải thiện 30
+ngày</td>
+<td>Tháng thứ 2 liên tiếp: mức 3</td>
+<td>Đồng thời tính là tháng không hoàn thành công việc</td>
+</tr>
+<tr class="even">
+<td>Đổi deadline quá 3 lần/tháng hoặc không có lý do bất khả kháng, bị
+động</td>
+<td>Mức 2</td>
+<td>Mức 3</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Lỗi hồ sơ lớn hoặc lỗi chăm sóc khách do cá nhân</td>
+<td>Mức 2</td>
+<td>Trong 3 tháng: mức 3</td>
+<td>Gây thiệt hại: bồi thường theo Điều 129</td>
+</tr>
+<tr class="even">
+<td>Khiếu nại của khách do lỗi cá nhân</td>
+<td>Mức 2</td>
+<td>Mức 3</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Không cập nhật báo cáo ngày, lịch công tác</td>
+<td>Mức 1</td>
+<td>Lần 3 trong tháng: mức 2</td>
+<td>Kéo dài: mức 3</td>
+</tr>
+<tr class="even">
+<td>Không chấp hành phân công hợp pháp của quản lý</td>
+<td>Mức 3</td>
+<td>Mức 4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Khai khống số liệu (báo giá, lead, sự kiện, người tham dự, báo
+cáo)</td>
+<td>Thu hồi khoản thưởng liên quan + mức 3</td>
+<td>Mức 4</td>
+<td>Gây thiệt hại đặc biệt nghiêm trọng: mức 6</td>
+</tr>
+<tr class="even">
+<td>Quản lý để nhóm mất thưởng chung vì lỗi điều hành 2 tháng liên
+tiếp</td>
+<td>Mức 2</td>
+<td>Mức 3</td>
+<td>Tái phạm khi đang bị khiển trách: mức 4; tiếp tục: mức 5</td>
+</tr>
+<tr class="odd">
+<td>Tiết lộ dữ liệu khách hàng, nông dân, bí mật kinh doanh, công
+nghệ</td>
+<td>Mức 6</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Trộm cắp, tham ô, cố ý gây thiệt hại tài sản công ty</td>
+<td>Mức 6</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Tự ý bỏ việc 5 ngày cộng dồn trong 30 ngày, hoặc 20 ngày trong 365
+ngày</td>
+<td>Mức 6</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Tái phạm khi đang bị kéo dài thời hạn nâng lương hoặc cách chức</td>
+<td>Mức 6</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="trình-tự-xử-lý-kỷ-luật-mức-3-đến-6">3. Trình tự xử lý kỷ luật
+mức 3 đến 6</h3>
+<p>Căn cứ Điều 122 BLLĐ 2019 và Điều 70 NĐ 145/2020.</p>
+<ol type="1">
+<li><strong>Lập biên bản vi phạm và thu thập chứng cứ</strong>: dữ liệu
+hệ thống quản lý công việc, ảnh, tin nhắn, phản ánh của khách. Công ty
+phải chứng minh được lỗi của người lao động.</li>
+<li><strong>Gửi thông báo họp xử lý kỷ luật ít nhất 5 ngày làm việc
+trước cuộc họp</strong>, gồm nội dung, thời gian, địa điểm, họ tên người
+vi phạm và hành vi vi phạm. Nếu người lao động là thành viên của tổ chức
+đại diện người lao động tại cơ sở (công đoàn) thì gửi cả tổ chức
+đó.</li>
+<li><strong>Họp xử lý</strong>: người lao động có mặt và được tự bào
+chữa hoặc nhờ luật sư, công đoàn, người khác bào chữa. Người dưới 15
+tuổi phải có người đại diện theo pháp luật. Nếu người lao động đã được
+thông báo hợp lệ mà vắng mặt, công ty vẫn họp và ghi vào biên bản.</li>
+<li><strong>Lập biên bản họp</strong>, thông qua trước khi kết thúc, các
+bên ký. Ai không ký thì ghi rõ lý do.</li>
+<li><strong>Ra quyết định kỷ luật</strong> bằng văn bản trong thời hiệu
+và gửi cho người lao động, cùng tổ chức đại diện nếu có.</li>
+</ol>
+<p><strong>Thời hiệu (Điều 123):</strong> 6 tháng kể từ ngày vi phạm; 12
+tháng với vi phạm liên quan tài chính, tài sản, tiết lộ bí mật công
+nghệ, bí mật kinh doanh.</p>
+<p><strong>Không được xử lý kỷ luật khi người lao động</strong> (khoản 4
+Điều 122): đang nghỉ ốm đau, điều dưỡng, nghỉ việc được công ty đồng ý;
+đang bị tạm giữ, tạm giam; đang chờ kết quả xác minh của cơ quan có thẩm
+quyền về hành vi thuộc diện sa thải; lao động nữ đang mang thai, nghỉ
+thai sản, hoặc người lao động đang nuôi con dưới 12 tháng tuổi. Hết thời
+gian này, nếu thời hiệu đã hết hoặc còn dưới 60 ngày thì được kéo dài
+thêm, tối đa 60 ngày.</p>
+<p><strong>Tạm đình chỉ công việc (Điều 128):</strong> khi vụ việc phức
+tạp, nếu để người lao động tiếp tục làm việc sẽ gây khó khăn cho việc
+xác minh, công ty được tạm đình chỉ tối đa 15 ngày, trường hợp đặc biệt
+không quá 90 ngày. Trong thời gian này người lao động được tạm ứng 50%
+tiền lương. Nếu sau đó không bị kỷ luật thì được trả đủ lương.</p>
+<h3 id="việc-cần-làm-để-áp-dụng">4. Việc cần làm để áp dụng</h3>
+<ol type="1">
+<li><strong>Nội quy lao động</strong> có thang 6 mức và bảng hành vi.
+Công ty sử dụng từ 10 lao động trở lên phải ban hành nội quy bằng văn
+bản và đăng ký tại Sở Nội vụ (cơ quan chuyên môn về lao động cấp tỉnh)
+trong 10 ngày kể từ ngày ban hành; nội quy có hiệu lực sau 15 ngày kể từ
+ngày cơ quan này nhận đủ hồ sơ. Dưới 10 lao động thì không bắt buộc nội
+quy bằng văn bản, nhưng nội dung kỷ luật phải thỏa thuận trong hợp đồng
+lao động.</li>
+<li><strong>Quy chế đánh giá mức độ hoàn thành công việc</strong>, ban
+hành riêng.</li>
+<li><strong>Phụ lục hợp đồng hoặc mô tả công việc</strong> ghi chỉ tiêu
+từng vị trí, từng người ký.</li>
+<li><strong>Bộ biểu mẫu:</strong> biên bản vi phạm, nhắc nhở bằng văn
+bản, kế hoạch cải thiện 30 ngày, phiếu đánh giá tháng, thông báo không
+hoàn thành lần 1 và 2, thông báo họp kỷ luật, biên bản họp, quyết định
+kỷ luật, biên bản kết luận đánh giá, thông báo và quyết định chấm dứt
+hợp đồng.</li>
+<li>Lưu toàn bộ hồ sơ ít nhất đến hết thời hiệu khởi kiện tranh chấp lao
+động (1 năm kể từ ngày chấm dứt hợp đồng, Điều 190).</li>
+<li>Nhờ luật sư hoặc chuyên viên nhân sự rà trước khi ban hành.</li>
+</ol>
+</div></section>
+</main>
+<script>// Bộ máy tính thu nhập theo cơ chế chủ doanh nghiệp đã chốt (01/12/2026).
+function tinhThuNhap(P, T, NS) {
+  const r = (x) => Math.round(x);
+  const r1k = (x) => Math.floor(x / 1000) * 1000; // phần chia làm tròn xuống nghìn đồng
+  const f = (x) => Math.round(x).toLocaleString('vi-VN');
+  const pc = (v) => String(v).replace('.', ',');
+  const doanhThu = T.thuMVT + T.thuTXNG;
+  const dsLoaiTru = NS.filter(n => n.khongTinhDSNhom).reduce((s, n) => s + n.banMVT + n.banTXNG, 0);
+  const tenLoaiTru = NS.filter(n => n.khongTinhDSNhom).map(n => n.ten).join(', ') || 'không ai';
+  const dsNhom = doanhThu - dsLoaiTru;                 // doanh số do nhóm làm ra (không tính Uy)
+  const coThuongBanHang = doanhThu >= P.sanThuongBanHang; // dưới 100 tr: không có thưởng chung liên quan bán hàng
+  const datKPI = dsNhom >= P.kpiNhom;
+  const nhomMatKhieuNai = T.khieuNai >= P.nguongKhieuNai;
+  const loiNhom = T.loiHoSoLon + T.loiCSKH; // lỗi hồ sơ lớn + lỗi chăm sóc khách hàng
+  const nhomMatLoiHS = loiNhom >= P.nguongLoiNhom;
+  const nhomDat = !nhomMatKhieuNai && !nhomMatLoiHS;
+  // Các quỹ chia đều
+  const quyMa = T.soMaNoiDia * P.thuongMa;
+  const quyHD = coThuongBanHang ? T.thuMVT * P.quyMVT / 100 + T.thuTXNG * P.quyTXNG / 100 : 0;
+  const quyKPI = (coThuongBanHang && datKPI) ? doanhThu * P.thuongVuotKPI / 100 : 0;
+  const quySK = T.skNho * P.skNhoChung + T.skLon * P.skLonChung;
+  const rows = NS.map(n => ({ n, caNhanDat: n.taskDo < P.nguongTaskDo, duoc: nhomDat && n.taskDo < P.nguongTaskDo }));
+  const soDat = rows.filter(x => x.duoc).length;
+  const mau = NS.length; // phần người bị loại luôn trả về công ty
+  const chia = q => mau > 0 ? r1k(q / mau) : 0;
+  const phanMa = chia(quyMa), phanHD = chia(quyHD), phanKPI = chia(quyKPI), phanSK = chia(quySK);
+  // Quản lý
+  const qlDatDK = T.tienDoTuanDat && T.treNhom <= P.nguongTre && datKPI;
+  const qlList = rows.filter(x => x.n.quanLy && x.caNhanDat && nhomDat);
+  const quyQLvuot = qlDatDK ? dsNhom * P.qlPhanTram / 100 : 0;
+  const phanQLvuot = qlList.length ? r1k(quyQLvuot / qlList.length) : 0;
+  // Marketing (nhóm marketing tự phân bổ; mặc định chia đều cho người phòng Marketing)
+  const mktTiepCan = Math.min(T.khachMTSales * P.mktKhachMT, P.mktKhachMTTran);
+  const quyMKT = T.skNho * P.skNhoMKT + T.skLon * P.skLonMKT + T.khachGuiHD * P.mktGuiHD + T.khachChotHD * P.mktChotHD + mktTiepCan;
+  const mktList = NS.filter(n => n.phong === 'Marketing');
+  const phanMKT = mktList.length ? r1k(quyMKT / mktList.length) : 0;
+
+  const ketQua = rows.map(x => {
+    const n = x.n;
+    const d = x.duoc;
+    const thuongMa = d ? phanMa : 0, quyChung = d ? phanHD : 0, vuotKPI = d ? phanKPI : 0, suKien = d ? phanSK : 0;
+    const laQL = n.quanLy && x.caNhanDat && nhomDat;
+    const qlVuot = laQL && qlDatDK ? phanQLvuot : 0;
+    const thuongQL = n.quanLy ? P.qlCoDinh + qlVuot : 0; // 500k tiền quản lý luôn có, dù đạt hay không
+    const thuongMKT = n.phong === 'Marketing' ? phanMKT : 0;
+    const hhM = n.banMVT * P.hhMVT / 100, hhT = n.banTXNG * P.hhTXNG / 100, hoaHong = hhM + hhT;
+    const gioiThieu = n.dsGioiThieu * P.hhGioiThieu / 100;
+    const tienBuoi = Math.round((n.luongCanCu || 0) / P.ngayCongChuan / P.gioNgay * P.gioBuoi * P.heSoTangCa), tranBuoi = P.tranTangCaNgay * 2;
+    const buoiTinh = Math.min(n.buoiTangCa, tranBuoi), vuotTran = n.buoiTangCa > tranBuoi;
+    const tangCaTien = n.tangCaHinhThuc === 'tien' ? buoiTinh * tienBuoi : 0;
+    const tangCaNghi = n.tangCaHinhThuc === 'nghi' ? buoiTinh * 0.5 : 0;
+    const thuongChung = thuongMa + quyChung + vuotKPI + suKien;
+    const rieng = thuongQL + thuongMKT + hoaHong + gioiThieu + tangCaTien;
+    const tong = thuongChung + rieng;
+    // KPI sales cá nhân
+    const dsCaNhan = n.banMVT + n.banTXNG;
+    const salesDat = n.phong === 'Sales' ? (n.soBaoGia >= P.salesBaoGia && dsCaNhan >= P.salesDSToiThieu) : null;
+    const tt = []; let kkNote = '';
+    const chk = (ten, gt, nguong, dat) => tt.push({ ten, gt, nguong, dat });
+    chk('Task đỏ', n.taskDo, 'dưới ' + P.nguongTaskDo, n.taskDo < P.nguongTaskDo);
+    const kiem = n.tySales > 0 && n.tySales < 100 && (n.phong === 'Sales' || n.phong === 'Thực địa');
+    let kiemNote = '';
+    if (kiem) {
+      const w = n.tySales / 100, w2 = 1 - w, cap = v => Math.min(v, P.ttDiemTran / 100);
+      const mBG = Math.ceil(P.salesBaoGia * w), mDS = Math.ceil(P.salesDSToiThieu * w / 1e6) * 1e6, mCG = Math.ceil(P.ttCuocGoi * w);
+      const sBG = cap(n.soBaoGia / mBG), sDS = cap(dsCaNhan / mDS), sCG = cap(n.soCuocGoi / mCG);
+      const dS = (sBG + sDS + sCG) / 3;
+      const sNop = cap(n.tlDungHan / P.ttTDNop), sBC = cap(n.tlBaoCao / P.ttBaoCao);
+      const dT = (sNop + sBC) / 2;
+      const tong = dS * w + dT * w2;
+      const p0 = v => Math.round(v * 100) + '%';
+      chk('Điểm Sales (tỷ trọng ' + n.tySales + '%)', p0(dS), '≥ ' + P.ttDiemSan + '%', dS * 100 >= P.ttDiemSan);
+      chk('Điểm Thực địa (tỷ trọng ' + (100 - n.tySales) + '%)', p0(dT), '≥ ' + P.ttDiemSan + '%', dT * 100 >= P.ttDiemSan);
+      chk('Điểm tổng kiêm nhiệm', p0(tong), '≥ ' + P.ttDiemTong + '%', tong * 100 >= P.ttDiemTong - 1e-9);
+      kiemNote = `Kiêm nhiệm ${n.tySales}% Sales / ${100 - n.tySales}% Thực địa. Mức Sales theo tỷ trọng: ${mBG} báo giá, ${f(mDS)} doanh số, ${mCG} cuộc gọi. Điểm Sales = trung bình (báo giá ${n.soBaoGia}/${mBG} = ${p0(sBG)}; doanh số ${f(dsCaNhan)}/${f(mDS)} = ${p0(sDS)}; cuộc gọi ${n.soCuocGoi}/${mCG} = ${p0(sCG)}) = ${p0(dS)}. Điểm Thực địa = trung bình (mã đúng hạn ${n.tlDungHan}%/${P.ttTDNop}% = ${p0(sNop)}; báo cáo ${n.tlBaoCao}%/${P.ttBaoCao}% = ${p0(sBC)}) = ${p0(dT)}. Mỗi chỉ số tối đa ${P.ttDiemTran}%. Điểm tổng = ${p0(dS)} × ${pc(w.toFixed(2))} + ${p0(dT)} × ${pc(w2.toFixed(2))} = ${p0(tong)}; đạt khi từ ${P.ttDiemTong}% và không mảng nào dưới ${P.ttDiemSan}%`;
+    }
+    if (n.phong === 'Sales' && !kiem) {
+      chk('Báo giá', n.soBaoGia, '≥ ' + P.salesBaoGia, n.soBaoGia >= P.salesBaoGia);
+      chk('Doanh số cá nhân', f(dsCaNhan), '≥ ' + f(P.salesDSToiThieu), dsCaNhan >= P.salesDSToiThieu);
+      chk('Cuộc gọi, buổi gặp khách', n.soCuocGoi, '≥ ' + P.ttCuocGoi, n.soCuocGoi >= P.ttCuocGoi);
+    }
+    if (n.phong === 'Marketing') {
+      const soSK = T.skNho + T.skLon;
+      chk('Sự kiện (từ ' + P.skToiThieu + ' người)', soSK, '≥ ' + P.ttSuKien, soSK >= P.ttSuKien);
+      chk('Sự kiện đủ ảnh, video', T.skDuAnhVideo + '/' + soSK, 'đủ mọi sự kiện', T.skDuAnhVideo >= soSK);
+      kkNote = `Khuyến khích: khách hàng mục tiêu chuyển Sales ${T.khachMTSales}/${P.ttKhachMTKK} ${T.khachMTSales >= P.ttKhachMTKK ? '✔' : '(chưa đạt mức khuyến khích, không tính vào Đạt / Chưa đạt)'}`;
+      chk('Đăng bài Facebook, website đúng lịch kế hoạch', T.tlDangDungLich + '%', '≥ ' + P.ttLichDang + '%', T.tlDangDungLich >= P.ttLichDang);
+    }
+    if (n.quanLy) {
+      chk('Tuần đạt tiến độ', T.tuanDatTienDo + '/4', '≥ ' + P.ttTuanDat, T.tuanDatTienDo >= P.ttTuanDat);
+      chk('Trễ tiến độ nhóm', pc(T.treNhom) + '%', '≤ ' + P.nguongTre + '%', T.treNhom <= P.nguongTre);
+      chk('Doanh số nhóm', f(dsNhom), '≥ ' + f(P.sanThuongBanHang), dsNhom >= P.sanThuongBanHang);
+      chk('Khiếu nại / lỗi nhóm', T.khieuNai + ' / ' + loiNhom, 'dưới ' + P.nguongKhieuNai + ' / dưới ' + P.nguongLoiNhom, T.khieuNai < P.nguongKhieuNai && loiNhom < P.nguongLoiNhom);
+      chk('Họp nhóm có biên bản', T.hopNhom, '≥ ' + P.ttHopNhom, T.hopNhom >= P.ttHopNhom);
+    }
+    if (n.phong === 'Thực địa' && !kiem) {
+      chk('Mã nộp hồ sơ đúng hạn', n.tlDungHan + '%', '≥ ' + P.ttTDNop + '%', n.tlDungHan >= P.ttTDNop);
+      chk('Báo cáo ngày', n.tlBaoCao + '%', '≥ ' + P.ttBaoCao + '%', n.tlBaoCao >= P.ttBaoCao);
+    }
+    if (n.phong === 'Hồ sơ' || n.phong === 'Công nghệ') chk('Việc đúng deadline', n.tlDungHan + '%', '≥ ' + P.ttDungHan + '%', n.tlDungHan >= P.ttDungHan);
+    const toiThieuDat = tt.every(c => c.dat), toiThieuThieu = tt.filter(c => !c.dat).map(c => c.ten);
+    const g = [];
+    if (d) {
+      g.push(`Thưởng mã = (${T.soMaNoiDia} mã × ${f(P.thuongMa)}) / ${mau} người = ${f(thuongMa)}`);
+      g.push(coThuongBanHang ? `Quỹ chung = (${f(T.thuMVT)} × ${pc(P.quyMVT)}% + ${f(T.thuTXNG)} × ${pc(P.quyTXNG)}%) / ${mau} người = ${f(quyHD)} / ${mau} = ${f(quyChung)}` : `Quỹ chung = 0 (doanh thu ${f(doanhThu)} dưới ${f(P.sanThuongBanHang)})`);
+      g.push(quyKPI ? `Vượt KPI = (${f(doanhThu)} × ${pc(P.thuongVuotKPI)}%) / ${mau} người = ${f(quyKPI)} / ${mau} = ${f(vuotKPI)}` : `Vượt KPI = 0 (doanh số nhóm không tính ${tenLoaiTru} = ${f(dsNhom)}, cần từ ${f(P.kpiNhom)}${coThuongBanHang ? '' : '; doanh thu dưới ' + f(P.sanThuongBanHang)})`);
+      if (quySK) g.push(`Sự kiện (phần chung) = (${T.skNho} × ${f(P.skNhoChung)} + ${T.skLon} × ${f(P.skLonChung)}) / ${mau} người = ${f(quySK)} / ${mau} = ${f(suKien)}`);
+    } else g.push(`Thưởng chung = 0 (${!nhomDat ? 'nhóm vi phạm điều kiện chung' : n.taskDo + ' task đỏ, từ ' + P.nguongTaskDo + ' task đỏ là mất'})`);
+    if (n.quanLy) g.push(qlVuot ? `Quản lý = ${f(P.qlCoDinh)} tiền quản lý cố định + (${f(dsNhom)} × ${pc(P.qlPhanTram)}%) / ${qlList.length} quản lý = ${f(P.qlCoDinh)} + ${f(qlVuot)} = ${f(thuongQL)}`
+      : `Quản lý = ${f(P.qlCoDinh)} tiền quản lý cố định; phần ${pc(P.qlPhanTram)}% doanh số = 0 (cần: tiến độ tuần đạt ${T.tienDoTuanDat ? '✔' : '✘'}, trễ tiến độ nhóm ≤ ${pc(P.nguongTre)}% (${pc(T.treNhom)}%) ${T.treNhom <= P.nguongTre ? '✔' : '✘'}, doanh số nhóm ≥ ${f(P.kpiNhom)} (${f(dsNhom)}) ${datKPI ? '✔' : '✘'}${laQL ? '' : ', và bản thân đủ điều kiện thưởng chung'})`);
+    if (thuongMKT) g.push(`Marketing = (${T.skNho} sự kiện ${P.skToiThieu}–${P.skNguong - 1} người × ${f(P.skNhoMKT)} + ${T.skLon} sự kiện ≥ ${P.skNguong} người × ${f(P.skLonMKT)} + ${T.khachGuiHD} khách gửi HĐ × ${f(P.mktGuiHD)} + ${T.khachChotHD} khách chốt × ${f(P.mktChotHD)} + min(${T.khachMTSales} khách mục tiêu chuyển Sales × ${f(P.mktKhachMT)}, ${f(P.mktKhachMTTran)})) / ${mktList.length} người = ${f(quyMKT)} / ${mktList.length} = ${f(thuongMKT)}. Lưu ý: quỹ marketing chia theo đầu việc; đại diện nhóm Marketing phân bổ cho các nhân sự hỗ trợ sự kiện`);
+    if (hoaHong) g.push(`Hoa hồng = ${f(n.banMVT)} × ${pc(P.hhMVT)}% + ${f(n.banTXNG)} × ${pc(P.hhTXNG)}% = ${f(hoaHong)}`);
+    if (gioiThieu) g.push(`Giới thiệu khách = ${f(n.dsGioiThieu)} (thực thu của khách đã giới thiệu, chốt trong ${P.baoLuuNgay} ngày bảo lưu) × ${pc(P.hhGioiThieu)}% = ${f(gioiThieu)}`);
+    if (tangCaTien) g.push(`Tăng ca = ${buoiTinh} buổi × (lương ${f(n.luongCanCu)} / ${P.ngayCongChuan} ngày / ${P.gioNgay} giờ × ${P.gioBuoi} giờ × hệ số ${pc(P.heSoTangCa)} = ${f(tienBuoi)}/buổi) = ${f(tangCaTien)}`);
+    if (vuotTran) g.push(`Tăng ca khai ${n.buoiTangCa} buổi, vượt trần ${P.tranTangCaNgay} ngày công: chỉ tính ${tranBuoi} buổi, phần vượt trao đổi riêng với quản lý`);
+    if (tangCaNghi) g.push(`Tăng ca = ${buoiTinh} buổi × 0,5 ngày = ${pc(tangCaNghi)} ngày nghỉ bù`);
+    if (n.doiDeadline > P.doiDeadlineToiDa) g.push(`Cảnh báo: đổi deadline ${n.doiDeadline} lần, vượt ${P.doiDeadlineToiDa} lần cho phép trong tháng (từ lần thứ ${P.doiDeadlineToiDa + 1} task tính theo deadline cũ)`);
+    if (kkNote) g.push(kkNote);
+    if (kiemNote) g.push(kiemNote);
+    g.push(`Kết quả tối thiểu: ${tt.map(c => c.ten + ' ' + c.gt + ' (' + c.nguong + ') ' + (c.dat ? '✔' : '✘')).join('; ')} → ${toiThieuDat ? 'đạt' : 'chưa đạt'}`);
+    if (false) g.push(`KPI Sales cá nhân: báo giá ${n.soBaoGia}/${P.salesBaoGia} ${n.soBaoGia >= P.salesBaoGia ? '✔' : '✘'}, doanh số ${f(dsCaNhan)}/${f(P.salesDSToiThieu)} ${dsCaNhan >= P.salesDSToiThieu ? '✔' : '✘'} → ${salesDat ? 'đạt' : 'chưa đạt tối thiểu'}`);
+    g.push(`Tổng phát sinh (chịu thuế TNCN) = ${f(thuongChung)} (thưởng chung) + ${f(rieng)} (quản lý, marketing, hoa hồng, giới thiệu, tăng ca) = ${f(tong)}`);
+    return { ten: n.ten, phong: n.phong, tySales: kiem ? n.tySales : 0, quanLy: n.quanLy, taskDo: n.taskDo, taskVang: n.taskVang, doiDeadline: n.doiDeadline, canhBaoDeadline: n.doiDeadline > P.doiDeadlineToiDa, caNhanDat: x.caNhanDat, duocThuongChung: d,
+      thuongMa, quyChung, vuotKPI, suKien, thuongQL, thuongMKT, hoaHong: r(hoaHong), gioiThieu: r(gioiThieu),
+      tangCaTien: r(tangCaTien), tangCaNghi, vuotTran, buoiVuot: Math.max(0, n.buoiTangCa - tranBuoi),
+      thuongChung: r(thuongChung), rieng: r(rieng), congThem: r(thuongChung + rieng), tong: r(tong), salesDat, toiThieuDat, toiThieuThieu, toiThieu: tt, dsCaNhan, congThuc: g };
+  });
+  const sum = k => ketQua.reduce((s, x) => s + x[k], 0);
+  const tongChiThuong = sum('congThem');
+  const traVe = r(quyMa + quyHD + quyKPI + quySK) - sum('thuongMa') - sum('quyChung') - sum('vuotKPI') - sum('suKien');
+  const tyLe = doanhThu > 0 ? tongChiThuong / doanhThu * 100 : 0;
+  // Biên tối đa: mọi điều kiện đều đạt, mọi hợp đồng đều có người bán và người giới thiệu, tăng ca đủ trần
+  const bienTyLeMVT = P.quyMVT + P.hhMVT + P.thuongVuotKPI + P.qlPhanTram + P.hhGioiThieu;
+  const bienTyLeTXNG = P.quyTXNG + P.hhTXNG + P.thuongVuotKPI + P.qlPhanTram + P.hhGioiThieu;
+  const soQL = NS.filter(n => n.quanLy).length;
+  const coDinhToiDa = quyMa + quySK + quyMKT + soQL * P.qlCoDinh + NS.reduce((a, n) => a + Math.round((n.luongCanCu || 0) / P.ngayCongChuan / P.gioNgay * P.gioBuoi * P.heSoTangCa), 0) * P.tranTangCaNgay * 2;
+  // Tháng này: tôn trọng sàn 100 tr và KPI (giả định toàn bộ doanh thu do nhóm làm ra)
+  const coQuy = doanhThu >= P.sanThuongBanHang, coKPI = coQuy && doanhThu >= P.kpiNhom;
+  const tlM = P.hhMVT + P.hhGioiThieu + (coQuy ? P.quyMVT : 0) + (coKPI ? P.thuongVuotKPI + P.qlPhanTram : 0);
+  const tlT = P.hhTXNG + P.hhGioiThieu + (coQuy ? P.quyTXNG : 0) + (coKPI ? P.thuongVuotKPI + P.qlPhanTram : 0);
+  const bienThangNay = T.thuMVT * tlM / 100 + T.thuTXNG * tlT / 100 + coDinhToiDa;
+  const bienThangNayTL = doanhThu > 0 ? bienThangNay / doanhThu * 100 : 0;
+  const congThucChung = [
+    `Doanh thu công ty = ${f(T.thuMVT)} (MVT) + ${f(T.thuTXNG)} (TXNG) = ${f(doanhThu)}; mục tiêu công ty ${f(T.mucTieuCongTy)} (đạt ${pc((doanhThu / T.mucTieuCongTy * 100).toFixed(0))}%)`,
+    `Doanh số nhóm (không tính ${tenLoaiTru}) = ${f(doanhThu)} − ${f(dsLoaiTru)} = ${f(dsNhom)} → ${datKPI ? 'đạt' : 'chưa đạt'} KPI ${f(P.kpiNhom)}`,
+    `Sàn thưởng bán hàng: doanh thu ${f(doanhThu)} ${coThuongBanHang ? '≥' : '<'} ${f(P.sanThuongBanHang)} → ${coThuongBanHang ? 'có' : 'không có'} quỹ chung 3%/10% và thưởng vượt KPI`,
+    `Điều kiện nhóm: khiếu nại ${T.khieuNai} (mất khi ≥ ${P.nguongKhieuNai}); lỗi nhóm = ${T.loiHoSoLon} lỗi hồ sơ lớn + ${T.loiCSKH} lỗi chăm sóc khách = ${loiNhom} (mất khi ≥ ${P.nguongLoiNhom}) → ${nhomDat ? 'đạt' : 'không đạt, cả nhóm mất thưởng chung'}`,
+    `Quỹ thưởng mã = ${T.soMaNoiDia} × ${f(P.thuongMa)} = ${f(quyMa)} → ${f(phanMa)}/người`,
+    `Quỹ chung = ${coThuongBanHang ? `${f(T.thuMVT)} × ${pc(P.quyMVT)}% + ${f(T.thuTXNG)} × ${pc(P.quyTXNG)}% = ${f(quyHD)}` : '0'} → ${f(phanHD)}/người`,
+    `Thưởng vượt KPI = ${quyKPI ? `${f(doanhThu)} × ${pc(P.thuongVuotKPI)}% = ${f(quyKPI)}` : '0'} → ${f(phanKPI)}/người`,
+    `Sự kiện (phần chung) = ${T.skNho} × ${f(P.skNhoChung)} + ${T.skLon} × ${f(P.skLonChung)} = ${f(quySK)} → ${f(phanSK)}/người (chia đều ${mau} người)`,
+    `Quỹ marketing = ${f(quyMKT)} (sự kiện ${f(T.skNho * P.skNhoMKT + T.skLon * P.skLonMKT)} + khách gửi HĐ ${f(T.khachGuiHD * P.mktGuiHD)} + khách chốt ${f(T.khachChotHD * P.mktChotHD)} + khách mục tiêu chuyển Sales ${f(mktTiepCan)}) → chia theo đầu việc, đại diện nhóm Marketing phân bổ (bảng tính tạm chia cho ${mktList.length} người phòng Marketing)`,
+    `Quản lý: ${f(P.qlCoDinh)}/quản lý tiền quản lý cố định (luôn có); ${qlDatDK ? `đạt điều kiện → thêm ${f(dsNhom)} × ${pc(P.qlPhanTram)}% = ${f(quyQLvuot)} chia ${qlList.length} quản lý` : 'phần ' + pc(P.qlPhanTram) + '% doanh số chưa đạt điều kiện (tiến độ tuần, trễ nhóm ≤ ' + pc(P.nguongTre) + '%, doanh số nhóm ≥ ' + f(P.kpiNhom) + ')'}`,
+    `Người bị loại (từ ${P.nguongTaskDo} task đỏ): ${ketQua.filter(x => !x.caNhanDat).map(x => x.ten).join(', ') || 'không có'}. Phần trả về công ty (người bị loại, số lẻ) = ${f(traVe)}`,
+    `Tổng phát sinh / doanh thu = ${f(tongChiThuong)} / ${f(doanhThu)} = ${pc(tyLe.toFixed(1))}%`,
+    `Biên tối đa theo tỷ lệ: MVT ${pc(bienTyLeMVT)}% (quỹ ${pc(P.quyMVT)} + hoa hồng ${pc(P.hhMVT)} + vượt KPI ${pc(P.thuongVuotKPI)} + quản lý ${pc(P.qlPhanTram)} + giới thiệu ${pc(P.hhGioiThieu)}), TXNG ${pc(bienTyLeTXNG)}%`,
+    `Biên tối đa tháng này (mọi điều kiện đạt, ở mức doanh thu này) = ${f(T.thuMVT)} × ${pc(tlM)}% + ${f(T.thuTXNG)} × ${pc(tlT)}% + khoản theo số lượng ${f(coDinhToiDa)} (thưởng mã, sự kiện, marketing, tiền quản lý, tăng ca đủ trần) = ${f(bienThangNay)} → ${pc(bienThangNayTL.toFixed(1))}% doanh thu`
+  ];
+  const vnd = v => f(v) + ' đ', ok = b => b ? 'Đạt' : 'Chưa đạt';
+  const salesNS = ketQua.filter(x => x.phong === 'Sales');
+  const tongHop = [
+    { nhom: 'Doanh thu và KPI', muc: [
+      ['Doanh thu công ty (MVT + TXNG)', vnd(doanhThu)], ['Thực thu MVT / TXNG', vnd(T.thuMVT) + ' / ' + vnd(T.thuTXNG)],
+      ['So với mục tiêu ' + f(T.mucTieuCongTy), pc((doanhThu / T.mucTieuCongTy * 100).toFixed(0)) + '%'],
+      ['Doanh số do ' + tenLoaiTru + ' tự bán (không tính KPI nhóm)', vnd(dsLoaiTru)],
+      ['Doanh số nhóm', vnd(dsNhom)], ['KPI nhóm ' + f(P.kpiNhom), ok(datKPI)],
+      ['Sàn thưởng bán hàng ' + f(P.sanThuongBanHang), coThuongBanHang ? 'Trên sàn' : 'Dưới sàn'] ] },
+    { nhom: 'Vận hành và điều kiện', muc: [
+      ['Mã nội địa được cấp', T.soMaNoiDia + ' mã'], ['Tổng task đỏ / task vàng', NS.reduce((a, n) => a + n.taskDo, 0) + ' / ' + NS.reduce((a, n) => a + n.taskVang, 0)],
+      ['Người mất thưởng chung vì task đỏ', ketQua.filter(x => !x.caNhanDat).map(x => x.ten).join(', ') || 'Không'],
+      ['Người chưa đạt kết quả tối thiểu', ketQua.filter(x => !x.toiThieuDat).map(x => x.ten + ' (' + x.toiThieuThieu.join(', ') + ')').join('; ') || 'Không'],
+      ['Người đổi deadline quá ' + P.doiDeadlineToiDa + ' lần', ketQua.filter(x => x.canhBaoDeadline).map(x => x.ten).join(', ') || 'Không'],
+      ['Lỗi nhóm (hồ sơ + chăm sóc khách)', loiNhom + ' / ' + P.nguongLoiNhom + ' (' + T.loiHoSoLon + ' + ' + T.loiCSKH + ')'],
+      ['Khiếu nại khách', T.khieuNai + ' / ' + P.nguongKhieuNai], ['Điều kiện nhóm', nhomDat ? 'Đạt' : 'Mất thưởng chung'],
+      ['Tiến độ tuần / trễ tiến độ nhóm', (T.tienDoTuanDat ? 'Đạt' : 'Chưa đạt') + ' / ' + pc(T.treNhom) + '%'] ] },
+    { nhom: 'Khách hàng và Sales', muc: [
+      ['Khách ký hợp đồng trong tháng', (T.soKhachKy || 0) + ' khách'], ['Báo giá gửi khách (Sales)', salesNS.map(x => x.ten + ' ' + (NS.find(n => n.ten === x.ten).soBaoGia)).join(', ') || '–'],
+      ['Sales đạt KPI tối thiểu (' + P.salesBaoGia + ' báo giá, ' + f(P.salesDSToiThieu) + ', ' + P.ttCuocGoi + ' cuộc gọi)', salesNS.map(x => x.ten + ': ' + ok(x.toiThieuDat)).join(', ') || '–'],
+      ['Doanh số có người giới thiệu', vnd(NS.reduce((a, n) => a + n.dsGioiThieu, 0))],
+      ['Hoa hồng bán hàng / giới thiệu', vnd(sum('hoaHong')) + ' / ' + vnd(sum('gioiThieu'))] ] },
+    { nhom: 'Marketing', muc: [
+      ['Sự kiện ' + P.skToiThieu + '–' + (P.skNguong - 1) + ' người / từ ' + P.skNguong + ' người (giới thiệu, bán dịch vụ)', T.skNho + ' / ' + T.skLon],
+      ['Khách đến khâu gửi hợp đồng / chốt', T.khachGuiHD + ' / ' + T.khachChotHD], ['Khách hàng mục tiêu chuyển Sales liên hệ được', T.khachMTSales + ' khách (khuyến khích từ ' + P.ttKhachMTKK + '; thưởng ' + vnd(mktTiepCan) + ')'],
+      ['Thưởng sự kiện chung (chia đều)', vnd(quySK)], ['Quỹ marketing', vnd(quyMKT)] ] },
+    { nhom: 'Quỹ thưởng chung (chia đều ' + mau + ' người)', muc: [
+      ['Thưởng mã', vnd(quyMa) + ' → ' + vnd(phanMa) + '/người'], ['Quỹ chung 3% / 10%', vnd(quyHD) + ' → ' + vnd(phanHD) + '/người'],
+      ['Vượt KPI', vnd(quyKPI) + ' → ' + vnd(phanKPI) + '/người'], ['Sự kiện', vnd(quySK) + ' → ' + vnd(phanSK) + '/người'],
+      ['Tiền quản lý và thưởng quản lý', vnd(sum('thuongQL'))], ['Trả về công ty', vnd(traVe)] ] },
+    { nhom: 'Phát sinh so với doanh thu', muc: [
+      ['Tổng phát sinh (chịu thuế TNCN)', vnd(tongChiThuong)], ['Phát sinh / doanh thu', pc(tyLe.toFixed(1)) + '%'],
+      ['Biên tối đa theo tỷ lệ (MVT / TXNG)', pc(bienTyLeMVT) + '% / ' + pc(bienTyLeTXNG) + '%'],
+      ['Biên tối đa tháng này', vnd(bienThangNay) + ' (' + pc(bienThangNayTL.toFixed(1)) + '%)'],
+      ['Ngày nghỉ bù từ tăng ca', pc(sum('tangCaNghi')) + ' ngày'] ] }
+  ];
+  return { tongHop, ketQua, doanhThu, dsNhom, datKPI, coThuongBanHang, nhomDat, quyMa: r(quyMa), quyHD: r(quyHD), quyKPI: r(quyKPI), quySK: r(quySK),
+    quyMKT: r(quyMKT), quyQL: sum('thuongQL'), bienTyLeMVT, bienTyLeTXNG, bienThangNay: r(bienThangNay), bienThangNayTL,
+    tongChiThuong, tongThuNhap: sum('tong'), traVe, tyLe, congThucChung, qlDatDK };
+}
+const THAM_SO_MAC_DINH = { heSoTangCa: 1, ngayCongChuan: 26, gioNgay: 8, gioBuoi: 4, thuongMa: 300000, quyMVT: 3, quyTXNG: 10,
+  kpiNhom: 200000000, sanThuongBanHang: 100000000, thuongVuotKPI: 2,
+  chiaLaiPhanBiLoai: false, nguongTre: 20, nguongTaskDo: 5, doiDeadlineToiDa: 3, nguongKhieuNai: 3, nguongLoiNhom: 5,
+  qlCoDinh: 500000, qlPhanTram: 0.5,
+  skToiThieu: 20, skNguong: 50, skNhoChung: 100000, skLonChung: 300000, skNhoMKT: 200000, skLonMKT: 500000,
+  mktGuiHD: 20000, mktChotHD: 100000, mktKhachMT: 10000, mktKhachMTTran: 2000000,
+  salesBaoGia: 10, salesDSToiThieu: 24000000,
+  ttCuocGoi: 40, ttSuKien: 2, ttLichDang: 100, ttKhachMTKK: 30, ttAnh: 20, ttTuanDat: 3, ttHopNhom: 4, ttTDNop: 80, ttBaoCao: 90, ttDungHan: 90, ttDiemTong: 100, ttDiemSan: 60, ttDiemTran: 120,
+  hhMVT: 1.5, hhTXNG: 5, hhGioiThieu: 0.5, baoLuuNgay: 30, tranTangCaNgay: 2 };
+function nv(ten, phong, quanLy, o) {
+  return Object.assign({ ten, phong, quanLy, khongTinhDSNhom: false, taskDo: 0, taskVang: 0, doiDeadline: 0, banMVT: 0, banTXNG: 0, dsGioiThieu: 0,
+    soBaoGia: 0, soCuocGoi: 0, tySales: 0, tlDungHan: 100, tlBaoCao: 100, luongCanCu: 7800000, buoiTangCa: 0, tangCaHinhThuc: 'tien' }, o || {});
+}
+const NHAN_SU_MAU = () => [
+  nv('Uy', 'Quản lý', true, { khongTinhDSNhom: true, banMVT: 60000000 }),
+  nv('Trinh', 'Quản lý', true, { taskDo: 1, taskVang: 2, banMVT: 30000000 }),
+  nv('Minh', 'Sales', false, { taskDo: 2, taskVang: 3, banMVT: 120000000, banTXNG: 60000000, soBaoGia: 32, soCuocGoi: 45, tySales: 70, tlDungHan: 90, tlBaoCao: 95 }),
+  nv('Tuấn', 'Marketing', false, { taskDo: 3, taskVang: 2, banTXNG: 20000000 }),
+  nv('Huy', 'Thực địa', false, { taskDo: 2, taskVang: 4, doiDeadline: 2, buoiTangCa: 2, dsGioiThieu: 40000000, tlDungHan: 85, tlBaoCao: 92, tySales: 30, banMVT: 10000000, soBaoGia: 3, soCuocGoi: 12 }),
+  nv('Mẫn', 'Hồ sơ', false, { taskVang: 1, tlDungHan: 95 }),
+  nv('Linh', 'Công nghệ', false, { taskDo: 1, taskVang: 2, tlDungHan: 92 })
+];
+const THANG_MAU = () => ({ mucTieuCongTy: 300000000, soMaNoiDia: 8, thuMVT: 220000000, thuTXNG: 80000000,
+  soKhachKy: 4, khieuNai: 0, loiHoSoLon: 1, loiCSKH: 1, treNhom: 10, tienDoTuanDat: true, tuanDatTienDo: 4, hopNhom: 4, skDuAnhVideo: 2, tlDangDungLich: 100,
+  skNho: 1, skLon: 1, khachGuiHD: 6, khachChotHD: 3, khachMTSales: 32 });
+const KICH_BAN = {
+  A: x => x,
+  B: x => { x.NS.find(n => n.ten === 'Tuấn').taskDo = 5; return x; },
+  C: x => { Object.assign(x.T, { loiHoSoLon: 2, loiCSKH: 3 }); return x; },
+  D: x => { const g = t => x.NS.find(n => n.ten === t);
+    Object.assign(g('Uy'), { banMVT: 150000000 }); Object.assign(g('Trinh'), { banMVT: 0 });
+    Object.assign(g('Minh'), { banMVT: 60000000, banTXNG: 60000000 }); return x; },
+  E: x => { const g = t => x.NS.find(n => n.ten === t);
+    Object.assign(x.T, { soMaNoiDia: 2, thuMVT: 60000000, thuTXNG: 30000000, skNho: 1, skLon: 0, khachGuiHD: 3, khachChotHD: 1, khachMTSales: 12, skDuAnhVideo: 1, tlDangDungLich: 80, tuanDatTienDo: 2, tienDoTuanDat: false });
+    Object.assign(g('Uy'), { banMVT: 0 }); Object.assign(g('Trinh'), { banMVT: 20000000 });
+    Object.assign(g('Minh'), { banMVT: 30000000, banTXNG: 20000000, soBaoGia: 25, soCuocGoi: 42 }); Object.assign(g('Tuấn'), { banTXNG: 10000000 });
+    Object.assign(g('Huy'), { buoiTangCa: 0, dsGioiThieu: 0 }); return x; },
+  F: x => { const g = t => x.NS.find(n => n.ten === t);
+    Object.assign(x.T, { soMaNoiDia: 12, thuMVT: 360000000, thuTXNG: 140000000, soKhachKy: 7, skNho: 2, skLon: 2, khachGuiHD: 10, khachChotHD: 6, khachMTSales: 50, skDuAnhVideo: 4, tlDangDungLich: 100 });
+    Object.assign(g('Uy'), { banMVT: 80000000 }); Object.assign(g('Trinh'), { banMVT: 50000000 });
+    Object.assign(g('Minh'), { banMVT: 220000000, banTXNG: 100000000, soBaoGia: 40, soCuocGoi: 60 }); Object.assign(g('Tuấn'), { banTXNG: 40000000 });
+    Object.assign(g('Huy'), { buoiTangCa: 4, dsGioiThieu: 60000000 }); return x; },
+  G: x => { const g = t => x.NS.find(n => n.ten === t);
+    Object.assign(g('Minh'), { banMVT: 90000000, banTXNG: 50000000 });
+    Object.assign(g('Huy'), { banMVT: 40000000, banTXNG: 10000000, dsGioiThieu: 60000000, soBaoGia: 4, soCuocGoi: 14 }); return x; }
+};
+if (typeof module !== 'undefined') module.exports = { tinhThuNhap, THAM_SO_MAC_DINH, NHAN_SU_MAU, THANG_MAU, KICH_BAN, nv };
+</script>
+<script>
+const KEY='bvi-phatsinh-v9';
+const fmt=v=>Math.round(v).toLocaleString('vi-VN'), pc=v=>String(v).replace('.',',');
+const KB_INFO={A:['A. Tháng đạt','Doanh thu 300 tr, nhóm làm 240 tr'],B:['B. Một người 5 task đỏ','Như A, Tuấn mất thưởng chung'],C:['C. Nhóm 5 lỗi','Như A, cả nhóm mất thưởng chung'],D:['D. Uy bán nhiều','300 tr nhưng nhóm chỉ 150 tr'],E:['E. Tháng thấp','Doanh thu 90 tr, dưới sàn'],F:['F. Tháng 500 tr','Vượt mục tiêu, nhóm làm 420 tr'],G:['G. Huy bán và giới thiệu','Như A, Huy tự bán 50 tr, giới thiệu 60 tr']};
+const TS_DEF=[['sec','Thưởng chung (chia đều cả nhóm)'],['thuongMa','Mỗi mã nội địa đưa vào quỹ (đ/mã)'],['quyMVT','Quỹ chung MVT (% thực thu)'],['quyTXNG','Quỹ chung TXNG (% thực thu)'],
+ ['kpiNhom','KPI doanh số nhóm, không tính Uy (đ)'],['thuongVuotKPI','Thưởng vượt KPI (% tổng doanh thu)'],['sanThuongBanHang','Sàn: dưới mức này không có quỹ chung, vượt KPI (đ)'],
+
+ ['sec','Điều kiện mất thưởng chung'],['nguongTaskDo','Cá nhân mất khi có từ (task đỏ/tháng)'],['doiDeadlineToiDa','Đổi deadline tối đa (lần/người/tháng)'],['nguongKhieuNai','Cả nhóm mất khi khiếu nại từ (lần)'],['nguongLoiNhom','Cả nhóm mất khi lỗi nhóm từ (lỗi)'],
+ ['sec','Quản lý'],['qlCoDinh','Tiền quản lý, luôn có (đ/người/tháng)'],['qlPhanTram','% doanh số nhóm khi đạt điều kiện (chia đều quản lý)'],['nguongTre','Trễ tiến độ nhóm tối đa (%)'],
+ ['sec','Sự kiện và Marketing'],['skToiThieu','Số người tối thiểu để tính sự kiện'],['skNguong','Mốc số người tham dự'],['skNhoChung','Sự kiện dưới mốc: thưởng chung (đ)'],['skLonChung','Sự kiện từ mốc: thưởng chung (đ)'],['skNhoMKT','Sự kiện dưới mốc: thêm cho Marketing (đ)'],['skLonMKT','Sự kiện từ mốc: thêm cho Marketing (đ)'],
+ ['mktGuiHD','Mỗi khách đến khâu gửi hợp đồng (đ)'],['mktChotHD','Mỗi khách chốt hợp đồng (đ)'],['mktKhachMT','Mỗi khách hàng mục tiêu chuyển Sales liên hệ được (đ)'],['mktKhachMTTran','Trần thưởng khách mục tiêu (đ/tháng)'],
+ ['sec','Bán hàng'],['hhMVT','Hoa hồng bán MVT (%)'],['hhTXNG','Hoa hồng bán TXNG (%)'],['hhGioiThieu','Giới thiệu khách chốt đơn (%)'],['baoLuuNgay','Bảo lưu khách giới thiệu (ngày)'],['salesBaoGia','Sales: báo giá tối thiểu/tháng'],['salesDSToiThieu','Sales: doanh số tối thiểu/người (đ)'],
+ ['sec','Kết quả tối thiểu theo vị trí'],['ttCuocGoi','Sales: cuộc gọi, buổi gặp tối thiểu'],['ttSuKien','Marketing: số sự kiện tối thiểu'],['ttLichDang','Marketing: % bài Facebook, website đăng đúng lịch'],['ttKhachMTKK','Marketing: khách mục tiêu chuyển Sales (khuyến khích)'],['ttAnh','Marketing: ảnh tối thiểu mỗi sự kiện'],['ttTuanDat','Quản lý: số tuần đạt tiến độ (trên 4)'],['ttHopNhom','Quản lý: số buổi họp nhóm có biên bản'],['ttTDNop','Thực địa: % mã nộp hồ sơ đúng hạn'],['ttBaoCao','Thực địa: % ngày có báo cáo'],['ttDungHan','Hồ sơ, Công nghệ: % việc đúng deadline'],
+ ['sec','Kiêm nhiệm Sales và Thực địa'],['ttDiemTong','Điểm tổng tối thiểu (%)'],['ttDiemSan','Điểm sàn mỗi mảng (%)'],['ttDiemTran','Điểm tối đa mỗi chỉ số (%)'],
+ ['sec','Tăng ca'],['heSoTangCa','Hệ số lương tăng ca'],['ngayCongChuan','Ngày công chuẩn/tháng'],['gioNgay','Giờ làm/ngày'],['gioBuoi','Giờ/1 buổi tăng ca'],['tranTangCaNgay','Trần tăng ca (ngày công/tháng)']];
+const TH_DEF=[['sec','Doanh thu'],['mucTieuCongTy','Mục tiêu doanh thu công ty (đ)'],['thuMVT','Thực thu hợp đồng MVT (đ)'],['thuTXNG','Thực thu hợp đồng TXNG (đ)'],['soKhachKy','Số khách ký hợp đồng'],
+ ['sec','Vận hành'],['soMaNoiDia','Số mã nội địa được cấp'],['treNhom','Trễ tiến độ cả nhóm (%)'],['tienDoTuanDat','Các tuần đáp ứng tiến độ','cb'],['tuanDatTienDo','Số tuần đạt tiến độ (trên 4)'],['hopNhom','Số buổi họp nhóm có biên bản'],
+ ['khieuNai','Số khiếu nại từ khách'],['loiHoSoLon','Lỗi nhóm: lỗi hồ sơ lớn'],['loiCSKH','Lỗi nhóm: lỗi chăm sóc khách'],
+ ['sec','Sự kiện và Marketing'],['skNho','Sự kiện từ tối thiểu đến dưới mốc người (giới thiệu, bán dịch vụ; đủ chữ ký, ảnh, video)'],['skLon','Sự kiện từ mốc người trở lên'],['khachGuiHD','Khách đến khâu gửi hợp đồng'],['khachChotHD','Khách chốt hợp đồng (từ marketing)'],['khachMTSales','Khách hàng mục tiêu từ marketing chuyển Sales, Sales liên hệ được'],['skDuAnhVideo','Số sự kiện đủ ảnh, video theo chuẩn'],['tlDangDungLich','% bài Facebook, website đăng đúng lịch kế hoạch']];
+const NS_COLS=[['ten','Tên','t'],['phong','Phòng ban','phong'],['quanLy','Quản lý','cb'],['khongTinhDSNhom','Không tính DS nhóm','cb'],['taskDo','Task đỏ'],['taskVang','Task vàng'],['doiDeadline','Đổi deadline'],
+ ['banMVT','Bán MVT (đ)'],['banTXNG','Bán TXNG (đ)'],['dsGioiThieu','Giới thiệu chốt (đ)'],['tySales','% Sales (kiêm)'],['soBaoGia','Báo giá'],['soCuocGoi','Cuộc gọi, gặp khách'],['tlDungHan','% đúng hạn (Thực địa, Hồ sơ, CN)'],['tlBaoCao','% báo cáo ngày (Thực địa)'],['luongCanCu','Lương căn cứ tăng ca (đ)'],['buoiTangCa','Buổi tăng ca'],['tangCaHinhThuc','Quy đổi','tc']];
+const PHONG=['Quản lý','Sales','Marketing','Thực địa','Hồ sơ','Công nghệ','Khác'];
+let S,curKB='A';
+const ME_MAC_DINH=()=>({ten:'Minh',phong:'Sales',quanLy:false,taskDo:2,doiDeadline:0,banMVT:120000000,banTXNG:60000000,dsGioiThieu:0,tySales:70,soBaoGia:32,soCuocGoi:45,tlDungHan:90,tlBaoCao:95,luongCanCu:7800000,buoiTangCa:0,tangCaHinhThuc:'tien',
+ soNguoi:7,soQL:2,soMKT:1,soMaNoiDia:8,thuMVT:220000000,thuTXNG:80000000,dsNhom:240000000,khieuNai:0,loiNhom:2,tienDoTuanDat:true,treNhom:10,tuanDatTienDo:4,hopNhom:4,
+ skNho:1,skLon:1,khachGuiHD:6,khachChotHD:3,khachMTSales:32,skDuAnhVideo:2,tlDangDungLich:100});
+const ME_DEF=[['sec','Thông tin của tôi'],['ten','Tên','t'],['phong','Phòng ban','phong'],['quanLy','Tôi là quản lý','cb'],['taskDo','Số task đỏ của tôi trong tháng'],['doiDeadline','Số lần tôi đổi deadline'],
+ ['banMVT','Tôi trực tiếp bán MVT (thực thu, đ)'],['banTXNG','Tôi trực tiếp bán TXNG (thực thu, đ)'],['dsGioiThieu','Khách tôi giới thiệu đã chốt (thực thu, đ)'],['tySales','% thời gian Sales nếu tôi kiêm Thực địa (0 = không kiêm)'],['soBaoGia','Số báo giá tôi gửi (Sales)'],['soCuocGoi','Số cuộc gọi, buổi gặp khách (Sales)'],['tlDungHan','% việc hoặc mã đúng hạn (Thực địa, Hồ sơ, Công nghệ)'],['tlBaoCao','% ngày có báo cáo (Thực địa)'],['luongCanCu','Lương tháng căn cứ tính tăng ca (đ)'],['buoiTangCa','Số buổi tăng ca hợp lệ'],['tangCaHinhThuc','Quy đổi tăng ca','tc'],
+ ['sec','Số chung của nhóm trong tháng'],['soNguoi','Số người trong nhóm (chia đều)'],['soMaNoiDia','Số mã nội địa được cấp'],['thuMVT','Thực thu MVT cả công ty (đ)'],['thuTXNG','Thực thu TXNG cả công ty (đ)'],['dsNhom','Doanh số nhóm, không tính Uy (đ)'],
+ ['khieuNai','Số khiếu nại khách'],['loiNhom','Số lỗi nhóm (hồ sơ + chăm sóc khách)'],['skNho','Sự kiện từ tối thiểu đến dưới mốc người'],['skLon','Sự kiện từ mốc người'],
+ ['sec','Chỉ cần nếu tôi là quản lý'],['soQL','Số quản lý trong nhóm'],['tienDoTuanDat','Các tuần đáp ứng tiến độ','cb'],['treNhom','Trễ tiến độ cả nhóm (%)'],['tuanDatTienDo','Số tuần đạt tiến độ (trên 4)'],['hopNhom','Số buổi họp nhóm có biên bản'],
+ ['sec','Chỉ cần nếu tôi thuộc Marketing'],['soMKT','Số người nhóm Marketing'],['khachGuiHD','Khách đến khâu gửi hợp đồng'],['khachChotHD','Khách chốt hợp đồng'],['khachMTSales','Khách hàng mục tiêu chuyển Sales, Sales liên hệ được'],['skDuAnhVideo','Số sự kiện đủ ảnh, video theo chuẩn'],['tlDangDungLich','% bài Facebook, website đăng đúng lịch']];
+function meField(k,lab,t){const v=S.me[k];
+ if(k==='sec')return `<div class="sec">${lab}</div>`;
+ if(t==='cb')return `<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-me="${k}" ${v?'checked':''}>${lab}</label>`;
+ if(t==='phong')return `<label>${lab}<select data-me="${k}">${PHONG.map(p=>`<option ${p===v?'selected':''}>${p}</option>`).join('')}</select></label>`;
+ if(t==='tc')return `<label>${lab}<select data-me="${k}"><option value="tien" ${v==='tien'?'selected':''}>Tiền công</option><option value="nghi" ${v==='nghi'?'selected':''}>Ngày nghỉ bù</option></select></label>`;
+ return `<label>${lab}<input data-me="${k}" value="${t==='t'?v:show(v)}"></label>`}
+function renderMeForm(){document.getElementById('meForm').innerHTML=ME_DEF.map(([k,l,t])=>meField(k,l,t)).join('')}
+function renderMe(){const m=S.me,P=S.P;
+ // Dựng nhóm mô phỏng: tôi + người khác (không task đỏ), 1 người đại diện phần doanh số không tính vào nhóm
+ const ns=[nv(m.ten||'Tôi',m.phong,m.quanLy,{taskDo:m.taskDo,doiDeadline:m.doiDeadline,banMVT:m.banMVT,banTXNG:m.banTXNG,dsGioiThieu:m.dsGioiThieu,tySales:m.tySales,soBaoGia:m.soBaoGia,soCuocGoi:m.soCuocGoi,tlDungHan:m.tlDungHan,tlBaoCao:m.tlBaoCao,luongCanCu:m.luongCanCu,buoiTangCa:m.buoiTangCa,tangCaHinhThuc:m.tangCaHinhThuc})];
+ const N=Math.max(1,Math.round(m.soNguoi));let qlCon=Math.max(0,Math.round(m.soQL)-(m.quanLy?1:0)),mktCon=Math.max(0,Math.round(m.soMKT)-(m.phong==='Marketing'?1:0));
+ const dt=m.thuMVT+m.thuTXNG,loaiTru=Math.max(0,dt-m.dsNhom-(m.banMVT+m.banTXNG)*0);
+ for(let i=1;i<N;i++){let o={};if(qlCon>0){o.quanLy=true;qlCon--}else if(mktCon>0){o.phong='Marketing';mktCon--}
+  ns.push(nv('Người '+(i+1),o.phong||'Khác',!!o.quanLy,{}))}
+ if(ns.length>1){const ex=ns[ns.length-1];ex.khongTinhDSNhom=true;ex.banMVT=loaiTru}
+ const T={...THANG_MAU(),mucTieuCongTy:S.T.mucTieuCongTy,soMaNoiDia:m.soMaNoiDia,thuMVT:m.thuMVT,thuTXNG:m.thuTXNG,khieuNai:m.khieuNai,loiHoSoLon:m.loiNhom,loiCSKH:0,
+  treNhom:m.treNhom,tienDoTuanDat:m.tienDoTuanDat,skNho:m.skNho,skLon:m.skLon,khachGuiHD:m.khachGuiHD,khachChotHD:m.khachChotHD,khachMTSales:m.khachMTSales,tuanDatTienDo:m.tuanDatTienDo,hopNhom:m.hopNhom,skDuAnhVideo:m.skDuAnhVideo,tlDangDungLich:m.tlDangDungLich};
+ const R=tinhThuNhap(P,T,ns),x=R.ketQua[0];
+ document.getElementById('meTitle').textContent='Kết quả của '+(m.ten||'tôi');
+ document.getElementById('meKpis').innerHTML=[['Tổng phát sinh tháng',fmt(x.tong)+' đ','main'],['Thưởng chung',x.duocThuongChung?fmt(x.thuongChung)+' đ':'Mất ('+(!x.caNhanDat?x.taskDo+' task đỏ':'lỗi nhóm')+')'],['Thưởng riêng (quản lý, marketing, hoa hồng, giới thiệu, tăng ca)',fmt(x.rieng)+' đ'],
+  ['Doanh số nhóm / KPI',(R.datKPI?'Đạt':'Chưa đạt')+' ('+fmt(m.dsNhom)+' đ)']].concat([['Kết quả tối thiểu',x.toiThieuDat?'Đạt':'Chưa đạt: '+x.toiThieuThieu.join(', ')]]).map(([l,v,c])=>`<div class="kpi ${c||''}"><small>${l}</small><b>${v}</b></div>`).join('');
+ const it=[['Thưởng mã',x.thuongMa],['Quỹ chung 3% / 10%',x.quyChung],['Vượt KPI',x.vuotKPI],['Sự kiện (chung)',x.suKien],['Quản lý',x.thuongQL],['Marketing',x.thuongMKT],['Hoa hồng bán hàng',x.hoaHong],['Giới thiệu khách',x.gioiThieu],['Tăng ca',x.tangCaTien]];
+ document.getElementById('meTbl').innerHTML='<thead><tr><th class="l">Khoản</th><th>Số tiền</th></tr></thead><tbody>'+it.map(([a,b])=>`<tr><td class="l">${a}</td><td>${b?fmt(b)+' đ':'–'}</td></tr>`).join('')+`</tbody><tfoot><tr><td class="l">Tổng phát sinh (chịu thuế TNCN)</td><td>${fmt(x.tong)} đ</td></tr></tfoot>`;
+ document.getElementById('meCT').innerHTML=x.congThuc.map(c=>'<li>'+c+'</li>').join('');
+ const goiY=[];if(x.caNhanDat&&m.taskDo>=P.nguongTaskDo-2)goiY.push(`Bạn đang có ${m.taskDo} task đỏ; đến ${P.nguongTaskDo} task đỏ sẽ mất toàn bộ thưởng chung.`);
+ if(!R.datKPI&&R.coThuongBanHang)goiY.push(`Doanh số nhóm còn thiếu ${fmt(P.kpiNhom-m.dsNhom)} đ để đạt KPI; khi đạt, mỗi người có thêm khoảng ${fmt(dt*P.thuongVuotKPI/100/N)} đ.`);
+ if(m.loiNhom>=P.nguongLoiNhom-1&&R.nhomDat)goiY.push(`Nhóm đã có ${m.loiNhom} lỗi; thêm lỗi nữa là cả nhóm mất thưởng chung.`);
+ document.getElementById('meNote').innerHTML=goiY.length?'<b>Lưu ý:</b> '+goiY.join(' '):'';}
+function macDinh(){return{P:{...THAM_SO_MAC_DINH},T:THANG_MAU(),NS:NHAN_SU_MAU(),kb:'A',me:ME_MAC_DINH()}}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){} if(!S||!S.P)S=macDinh(); S.P={...THAM_SO_MAC_DINH,...S.P}; S.me={...ME_MAC_DINH(),...(S.me||{})}; curKB=S.kb||''}
+function save(){S.kb=curKB;localStorage.setItem(KEY,JSON.stringify(S))}
+function num(v){let s=String(v).trim().replace(/\s/g,'');
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ const x=parseFloat(s);return isNaN(x)?0:x}
+function show(v){return typeof v==='number'?(Math.abs(v)>=1000?fmt(v):pc(v)):v}
+function field(o,k,lab,type){
+ if(k==='sec')return `<div class="sec">${lab}</div>`;
+ if(type==='cb')return `<label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" data-o="${o}" data-k="${k}" ${S[o][k]?'checked':''}>${lab}</label>`;
+ return `<label>${lab}<input data-o="${o}" data-k="${k}" value="${show(S[o][k])}"></label>`}
+function renderForms(){
+ document.getElementById('ts').innerHTML=TS_DEF.map(([k,l,t])=>field('P',k,l,t)).join('');
+ document.getElementById('thang').innerHTML=TH_DEF.map(([k,l,t])=>field('T',k,l,t)).join('');
+ let h='<thead><tr>'+NS_COLS.map(c=>`<th class="${c[2]?'l':''}">${c[1]}</th>`).join('')+'<th></th></tr></thead><tbody>';
+ S.NS.forEach((n,i)=>{h+='<tr>'+NS_COLS.map(([k,,t])=>{
+  if(t==='cb')return `<td class="l"><input type="checkbox" data-i="${i}" data-k="${k}" ${n[k]?'checked':''}></td>`;
+  if(t==='phong')return `<td class="l"><select data-i="${i}" data-k="${k}">${PHONG.map(p=>`<option ${p===n[k]?'selected':''}>${p}</option>`).join('')}</select></td>`;
+  if(t==='tc')return `<td class="l"><select data-i="${i}" data-k="${k}"><option value="tien" ${n[k]==='tien'?'selected':''}>Tiền công</option><option value="nghi" ${n[k]==='nghi'?'selected':''}>Ngày nghỉ</option></select></td>`;
+  return `<td><input class="${t==='t'?'t':''}" data-i="${i}" data-k="${k}" value="${show(n[k])}" style="${/^(ban|ds)/.test(k)?'min-width:115px':''}"></td>`}).join('')+`<td><button class="b" data-del="${i}" title="Xóa">✕</button></td></tr>`});
+ document.getElementById('ns').innerHTML=h+'</tbody>';
+ document.getElementById('kbs').innerHTML=Object.entries(KB_INFO).map(([k,[a,b]])=>`<button class="kb ${k===curKB?'on':''}" data-kb="${k}"><b>${a}</b><small>${b}</small></button>`).join('');
+}
+function render(){
+ const R=tinhThuNhap(S.P,S.T,S.NS),T=S.T,P=S.P; window._R=R;
+ document.getElementById('dieuKien').innerHTML=`${curKB?'Đang xem kịch bản '+KB_INFO[curKB][0]+'. ':'Đang xem số liệu anh/chị tự nhập. '}`+
+  `KPI nhóm: <span class="badge ${R.datKPI?'ok':'no'}">${R.datKPI?'đạt':'chưa đạt'}</span> · Sàn bán hàng: <span class="badge ${R.coThuongBanHang?'ok':'no'}">${R.coThuongBanHang?'trên sàn':'dưới sàn'}</span> · Điều kiện nhóm: <span class="badge ${R.nhomDat?'ok':'no'}">${R.nhomDat?'đạt':'mất thưởng chung'}</span>`;
+ const k=[['Doanh thu công ty',fmt(R.doanhThu)+' đ'],['Doanh số nhóm (không tính Uy)',fmt(R.dsNhom)+' đ'],['Tổng phát sinh cả đội',fmt(R.tongChiThuong)+' đ','main'],['Phát sinh / doanh thu',pc(R.tyLe.toFixed(1))+'%','main'],['Biên tối đa tháng này',pc(R.bienThangNayTL.toFixed(1))+'% ('+fmt(R.bienThangNay)+' đ)']];
+ document.getElementById('kpis').innerHTML=k.map(([l,v,c])=>`<div class="kpi ${c||''}"><small>${l}</small><b>${v}</b></div>`).join('');
+ const scale=Math.max(R.bienThangNayTL,R.tyLe,1)*1.15;
+ document.querySelector('#bar i').style.width=(R.tyLe/scale*100)+'%';document.querySelector('#bar s').style.left=(R.bienThangNayTL/scale*100)+'%';
+ document.getElementById('barTxt').textContent=`${pc(R.tyLe.toFixed(1))}% thực tế · tối đa ${pc(R.bienThangNayTL.toFixed(1))}%`;
+ document.getElementById('tongHop').innerHTML=R.tongHop.map(g=>`<section><h3>${g.nhom}</h3><table>${g.muc.map(m=>`<tr><td class="l">${m[0]}</td><td>${m[1]}</td></tr>`).join('')}</table></section>`).join('');
+ const cols=[['ten','Người','l'],['tt','Thưởng chung','l'],['thuongMa','Thưởng mã'],['quyChung','Quỹ chung'],['vuotKPI','Vượt KPI'],['suKien','Sự kiện'],['thuongQL','Quản lý'],['thuongMKT','Marketing'],['hoaHong','Hoa hồng'],['gioiThieu','Giới thiệu'],['tangCaTien','Tăng ca'],['tong','Tổng phát sinh'],['ks','Kết quả tối thiểu','l']];
+ let h='<thead><tr>'+cols.map(c=>`<th class="${c[2]||''}">${c[1]}</th>`).join('')+'</tr></thead><tbody>';
+ R.ketQua.forEach(x=>{h+='<tr>'+cols.map(([c,,cl])=>{
+  if(c==='ten')return `<td class="l"><b>${x.ten}</b> <small>${x.tySales?'Sales '+x.tySales+'% · Thực địa '+(100-x.tySales)+'%':x.phong}</small>${x.canhBaoDeadline?' <small class="warn">đổi deadline '+x.doiDeadline+' lần</small>':''}</td>`;
+  if(c==='tt')return `<td class="l">${x.duocThuongChung?'<span class="ok">Được</span>':`<span class="no">Mất</span> <small class="warn">${!x.caNhanDat?x.taskDo+' task đỏ':'lỗi nhóm'}</small>`}</td>`;
+  if(c==='ks')return `<td class="l">${x.toiThieuDat?'<span class="ok">Đạt</span>':'<span class="no">Chưa đạt</span> <small class="warn">'+x.toiThieuThieu.join(', ')+'</small>'}</td>`;
+  if(c==='tangCaTien')return `<td>${x[c]?fmt(x[c]):(x.tangCaNghi?pc(x.tangCaNghi)+' ngày nghỉ':'–')}${x.vuotTran?' <small class="warn">vượt '+x.buoiVuot+' buổi</small>':''}</td>`;
+  return `<td${c==='tong'?' style="font-weight:700"':''}>${x[c]?fmt(x[c]):'–'}</td>`}).join('')+'</tr>'});
+ const sum=c=>R.ketQua.reduce((s,x)=>s+(x[c]||0),0);
+ h+='</tbody><tfoot><tr><td class="l">Cộng</td><td></td>'+cols.slice(2).map(([c])=>c==='ks'?'<td></td>':`<td>${fmt(sum(c))}</td>`).join('')+'</tr></tfoot>';
+ document.getElementById('kq').innerHTML=h;
+ document.getElementById('congThuc').innerHTML=`<details><summary>Quỹ và điều kiện chung</summary><ul>${R.congThucChung.map(x=>'<li>'+x+'</li>').join('')}</ul></details>`+
+  R.ketQua.map(x=>`<details><summary>${x.ten}: ${fmt(x.tong)} đ</summary><ul>${x.congThuc.map(c=>'<li>'+c+'</li>').join('')}</ul></details>`).join('');
+ // so sánh kịch bản
+ const ks=Object.keys(KICH_BAN).map(kk=>{const x=KICH_BAN[kk]({P,T:THANG_MAU(),NS:NHAN_SU_MAU()});return [kk,tinhThuNhap(P,x.T,x.NS)]});
+ const names=NHAN_SU_MAU().map(n=>n.ten);
+ let ss='<thead><tr><th class="l">Kịch bản</th><th>Doanh thu</th><th>DS nhóm</th>'+names.map(n=>`<th>${n}</th>`).join('')+'<th>Tổng phát sinh</th><th>% doanh thu</th><th>Biên tối đa</th></tr></thead><tbody>';
+ ks.forEach(([kk,Rk])=>{ss+=`<tr class="${kk===curKB?'hl':''}"><td class="l">${KB_INFO[kk][0]}</td><td>${fmt(Rk.doanhThu)}</td><td>${fmt(Rk.dsNhom)}</td>`+names.map(n=>{const p=Rk.ketQua.find(q=>q.ten===n);return `<td>${p?fmt(p.tong):'–'}</td>`}).join('')+`<td><b>${fmt(Rk.tongChiThuong)}</b></td><td><b>${pc(Rk.tyLe.toFixed(1))}%</b></td><td>${pc(Rk.bienThangNayTL.toFixed(1))}%</td></tr>`});
+ document.getElementById('ss').innerHTML=ss+'</tbody>';
+ document.getElementById('bM').textContent=pc(R.bienTyLeMVT)+'%';document.getElementById('bT').textContent=pc(R.bienTyLeTXNG)+'%';
+ renderPolicy(); renderMe();
+}
+function renderPolicy(){const P=S.P,v=x=>fmt(x)+' đ',p=x=>pc(x)+'%';
+ document.getElementById('pol').innerHTML=`
+<h2>Chính sách thu nhập phát sinh (theo mức đang cài ở trang 3)</h2>
+<p class="sub">Áp dụng cho toàn bộ nhân sự dự án MVT và TXNG, gồm cả quản lý. Các khoản dưới đây không ảnh hưởng lương cơ bản; tính trên thực thu chưa VAT; là thu nhập chịu thuế TNCN do nhân sự tự chịu.</p>
+<h3>1. Ba mốc doanh thu</h3><ul><li>Mục tiêu công ty: <b>${v(S.T.mucTieuCongTy)}/tháng</b>.</li><li>KPI doanh số nhóm: <b>${v(P.kpiNhom)}</b>, không tính doanh số Uy tự bán.</li><li>Sàn: doanh thu dưới <b>${v(P.sanThuongBanHang)}</b> thì không có thưởng chung liên quan bán hàng (quỹ chung, vượt KPI).</li></ul>
+<h3>2. Thưởng chung (chia đều cho cả nhóm)</h3><table><tr><th>Khoản</th><th>Mức</th><th>Điều kiện</th></tr>
+<tr><td>Thưởng ra mã nội địa</td><td>${v(P.thuongMa)} × số mã được cấp</td><td>Không</td></tr>
+<tr><td>Quỹ chung MVT / TXNG</td><td>${p(P.quyMVT)} / ${p(P.quyTXNG)} thực thu</td><td>Doanh thu từ sàn</td></tr>
+<tr><td>Thưởng vượt KPI</td><td>${p(P.thuongVuotKPI)} tổng doanh thu tháng</td><td>Doanh số nhóm từ KPI</td></tr>
+<tr><td>Sự kiện</td><td>${v(P.skNhoChung)} (${P.skToiThieu} đến dưới ${P.skNguong} người) / ${v(P.skLonChung)} (từ ${P.skNguong} người)</td><td>Tối thiểu ${P.skToiThieu} người, xem mục 5</td></tr></table>
+<p>Phần mỗi người = tổng quỹ / tổng số người trong nhóm. Phần của người bị loại trả về công ty.</p>
+<h3>3. Khi nào mất thưởng chung</h3><ul><li><b>Cá nhân:</b> từ ${P.nguongTaskDo} task đỏ trong tháng. Quá deadline chưa cập nhật báo cáo là vàng (cảnh cáo); quá 4 ngày tự chuyển đỏ, ghi trễ 1 lần. Đổi deadline chỉ khi bất khả kháng hoặc bị động (vùng trồng, chính quyền đổi lịch), tối đa ${P.doiDeadlineToiDa} lần/tháng.</li>
+<li><b>Cả nhóm:</b> từ ${P.nguongKhieuNai} khiếu nại của khách, hoặc từ ${P.nguongLoiNhom} lỗi nhóm (lỗi hồ sơ lớn: in sai, nộp sai, kéo dài thời gian ra mã; lỗi chăm sóc khách: thông báo không rõ gây chậm tiến độ, phát sinh chi phí). Thấy rủi ro mà nhóm không thống nhất giải quyết vẫn tính lỗi nhóm.</li></ul>
+<h3>4. Quản lý</h3><ul><li>Tiền quản lý <b>${v(P.qlCoDinh)}/người/tháng</b>, luôn có.</li><li>Thêm <b>${p(P.qlPhanTram)} doanh số nhóm</b> (chia đều các quản lý) khi: các tuần đáp ứng tiến độ, trễ tiến độ nhóm không quá ${P.nguongTre}%, doanh số nhóm từ KPI, và bản thân đủ điều kiện thưởng chung.</li></ul>
+<h3>5. Marketing</h3><p>Sự kiện được tính khi là sự kiện giới thiệu và bán dịch vụ của công ty, có tối thiểu ${P.skToiThieu} người tham dự (dưới ${P.skToiThieu} người không tính), Marketing phối hợp team triển khai, liên kết chủ động với xã hoặc đối tác (không từ Uy), không tính người nội bộ và đối tác vận hành, có đủ chữ ký khách, ảnh và video.</p>
+<table><tr><th>Khoản cho nhóm Marketing</th><th>Mức</th></tr><tr><td>Thêm mỗi sự kiện ${P.skToiThieu} đến dưới ${P.skNguong} người / từ ${P.skNguong} người (đại diện nhóm marketing chia lại cho các nhân sự hỗ trợ cùng sự kiện)</td><td>${v(P.skNhoMKT)} / ${v(P.skLonMKT)}</td></tr>
+<tr><td>Khách từ kênh online, offline đến khâu gửi hợp đồng</td><td>${v(P.mktGuiHD)}/người</td></tr><tr><td>Khách đến khâu chốt hợp đồng</td><td>${v(P.mktChotHD)}/người</td></tr>
+<tr><td>Khách hàng mục tiêu từ hoạt động marketing (gồm Chiến dịch 10.000 ha) chuyển qua Sales, Sales liên hệ được</td><td>${v(P.mktKhachMT)}/khách, tối đa ${v(P.mktKhachMTTran)}/tháng</td></tr></table><p>Quỹ marketing chia theo đầu việc: đại diện nhóm Marketing phân bổ cho các nhân sự hỗ trợ sự kiện và từng đầu việc.</p>
+<h3>6. Bán hàng</h3><ul><li><b>Ai bán được hàng cũng hưởng hoa hồng:</b> ${p(P.hhMVT)} hợp đồng MVT, ${p(P.hhTXNG)} hợp đồng TXNG.</li><li><b>Giới thiệu khách</b> chốt đơn: ${p(P.hhGioiThieu)} thực thu cho người giới thiệu; bảo lưu khách ${P.baoLuuNgay} ngày.</li>
+<li><b>KPI Sales:</b> doanh số tháng tối thiểu ${v(P.sanThuongBanHang)}, đạt từ ${v(P.kpiNhom)}; mỗi Sales tối thiểu ${P.salesBaoGia} báo giá gửi khách/tháng (công ty gọi xác nhận) và ${v(P.salesDSToiThieu)} doanh số.</li></ul>
+<h3>7. Tăng ca</h3><ul><li>1 buổi = 4 giờ, quy đổi ngày nghỉ bù hoặc tiền công = lương tháng căn cứ / ${P.ngayCongChuan} ngày / ${P.gioNgay} giờ × ${P.gioBuoi} giờ × hệ số ${String(P.heSoTangCa).replace('.',',')} (ví dụ lương 7.800.000 đ → ${v(Math.round(7800000/P.ngayCongChuan/P.gioNgay*P.gioBuoi*P.heSoTangCa))}/buổi).</li><li>Không tính khi làm thêm do chậm tiến độ. Tối đa ${P.tranTangCaNgay} ngày công/tháng; vượt thì trao đổi riêng với quản lý.</li></ul>
+<h3>8. Kết quả tối thiểu theo vị trí (đánh giá mỗi tháng)</h3><p>Tháng hoàn thành khi đạt đủ mọi dòng của vị trí. Mọi vị trí đều cần dưới ${P.nguongTaskDo} task đỏ và không khai khống số liệu. Công cụ hiển thị Đạt / Chưa đạt ở cột "Kết quả tối thiểu"; hệ quả khi không đạt xem trang 6. Chính sách phạt.</p>
+<table><tr><th>Vị trí</th><th>Kết quả tối thiểu mỗi tháng</th></tr>
+<tr><td>Marketing</td><td>Từ <b>${P.ttSuKien} sự kiện</b> giới thiệu và bán dịch vụ công ty, mỗi sự kiện từ ${P.skToiThieu} người, có danh sách ký tên kèm số điện thoại; lên lịch nội dung và đăng bài <b>Facebook, website đúng kế hoạch</b> (từ ${P.ttLichDang}% bài đúng lịch). <b>Khuyến khích</b> từ ${P.ttKhachMTKK} khách hàng mục tiêu (nông dân, chủ vườn, hợp tác xã, cơ sở đóng gói, doanh nghiệp thu mua) từ hoạt động marketing, gồm Chiến dịch 10.000 ha, chuyển cho Sales liên hệ được; mức khuyến khích không tính vào Đạt / Chưa đạt.<br><b>Mỗi sự kiện:</b> từ ${P.ttAnh} ảnh rõ nét (toàn cảnh thấy số người, băng rôn hoặc màn hình có logo và tên sự kiện, người trình bày, khách tương tác, khách ký danh sách, tư vấn hoặc ký kết nếu có), tải lên trong 24 giờ; 1 video toàn cảnh từ 1 phút và 1 clip dọc 9:16 dài 30 đến 60 giây, có cảm nhận của khách nếu khách đồng ý, tải lên trong 48 giờ.</td></tr>
+<tr><td>Sales</td><td>Từ <b>${P.salesBaoGia} báo giá</b> (công ty gọi xác nhận), doanh số thực thu cá nhân từ <b>${v(P.salesDSToiThieu)}</b>, từ <b>${P.ttCuocGoi} cuộc gọi hoặc buổi gặp</b> khách có ghi nhận; liên hệ 100% khách tiềm năng Marketing chuyển sang trong 24 giờ; cập nhật CRM trong 24 giờ.</td></tr>
+<tr><td>Quản lý</td><td>Từ <b>${P.ttTuanDat}/4 tuần</b> đạt tiến độ; trễ tiến độ nhóm không quá <b>${P.nguongTre}%</b>; doanh số nhóm từ <b>${v(P.sanThuongBanHang)}</b>; dưới ${P.nguongKhieuNai} khiếu nại và dưới ${P.nguongLoiNhom} lỗi nhóm; họp nhóm đủ <b>${P.ttHopNhom} buổi</b> có biên bản; báo cáo tháng trước ngày 5; người không đạt tháng trước có kế hoạch cải thiện.</td></tr>
+<tr><td>Thực địa</td><td>Từ <b>${P.ttTDNop}%</b> số mã được giao nộp hồ sơ online đúng hạn (30 ngày từ mốc T); không lỗi hồ sơ lớn do cá nhân; lịch công tác tuần gửi trước thứ Hai, báo cáo ngày đủ từ <b>${P.ttBaoCao}%</b> số ngày; ảnh hiện trường đủ theo checklist, tải lên trong 24 giờ; hỗ trợ sự kiện tại địa bàn khi được phân công.</td></tr>
+<tr><td>Kiêm nhiệm Sales và Thực địa</td><td>Đầu tháng quản lý chốt <b>tỷ trọng</b> (ví dụ 70% Sales / 30% Thực địa), ghi vào lịch công tác tuần; đổi giữa tháng phải được quản lý duyệt, tối đa 1 lần/tháng. Mức Sales nhân theo tỷ trọng (làm tròn lên): báo giá, doanh số, cuộc gọi; số mã được giao theo tỷ trọng, mức % đúng hạn và báo cáo giữ nguyên. Điểm mỗi chỉ số = thực tế / mức, tối đa ${P.ttDiemTran}%; điểm mảng = trung bình các chỉ số; <b>điểm tổng = điểm Sales × tỷ trọng Sales + điểm Thực địa × tỷ trọng Thực địa</b>. Đạt khi điểm tổng từ ${P.ttDiemTong}% và không mảng nào dưới ${P.ttDiemSan}%, kèm dưới ${P.nguongTaskDo} task đỏ. Thưởng giữ nguyên: hoa hồng, giới thiệu như mọi người; khách gặp ở vùng tự chốt thì hưởng hoa hồng, chuyển Sales khác chốt thì hưởng giới thiệu (bảo lưu ${P.baoLuuNgay} ngày, ghi CRM trong 24 giờ). Deadline hồ sơ mã vùng trồng ưu tiên hơn lịch gặp khách; trễ do ôm hai việc vẫn tính task đỏ, không tính tăng ca.</td></tr>
+<tr><td>Hồ sơ</td><td>Từ <b>${P.ttDungHan}%</b> hồ sơ đúng deadline; không lỗi hồ sơ lớn do cá nhân; trả lời yêu cầu bổ sung của cơ quan nhà nước trong 2 ngày làm việc.</td></tr>
+<tr><td>Công nghệ</td><td>Từ <b>${P.ttDungHan}%</b> việc đúng deadline; sự cố hệ thống xử lý trong thời hạn cam kết; không mất dữ liệu khách do lỗi cá nhân.</td></tr></table>
+<h3>9. Biên tối đa</h3><p>Nếu mọi điều kiện đều đạt và mọi hợp đồng có người bán và người giới thiệu, phần tính theo tỷ lệ tối đa là <b>${p(P.quyMVT+P.hhMVT+P.thuongVuotKPI+P.qlPhanTram+P.hhGioiThieu)}</b> với hợp đồng MVT và <b>${p(P.quyTXNG+P.hhTXNG+P.thuongVuotKPI+P.qlPhanTram+P.hhGioiThieu)}</b> với hợp đồng TXNG, cộng các khoản theo số lượng (thưởng mã, sự kiện, marketing, tiền quản lý, tăng ca).</p>
+<h3>10. Thuế và chi trả</h3><p>Toàn bộ phát sinh là thu nhập chịu thuế TNCN; nhân sự tự chịu, công ty khấu trừ khi chi trả. Số trong công cụ là số trước thuế. Kỷ luật lao động không trừ vào lương; chi tiết ở trang 6. Chính sách phạt.</p>`}
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.me){const k=t.dataset.me;S.me[k]=t.type==='checkbox'?t.checked:(k==='ten'||k==='phong'||k==='tangCaHinhThuc')?t.value:num(t.value);save();renderMe();return}
+ if(t.dataset.o){S[t.dataset.o][t.dataset.k]=t.type==='checkbox'?t.checked:num(t.value); if(t.dataset.o==='T')curKB=''}
+ else if(t.dataset.i!==undefined){const n=S.NS[+t.dataset.i],k=t.dataset.k;curKB='';
+  n[k]=t.type==='checkbox'?t.checked:(k==='ten'||k==='phong'||k==='tangCaHinhThuc')?t.value:num(t.value)}
+ else return; save(); render()});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT'||e.target.type==='checkbox')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===t));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id===t.dataset.tab))}
+ if(t.dataset.del!==undefined){S.NS.splice(+t.dataset.del,1);curKB='';save();renderForms();render()}
+ if(t.dataset.kb){curKB=t.dataset.kb;const x=KICH_BAN[curKB]({P:S.P,T:THANG_MAU(),NS:NHAN_SU_MAU()});S.T=x.T;S.NS=x.NS;save();renderForms();render()}});
+document.getElementById('btnAdd').onclick=()=>{S.NS.push(nv('Người mới','Khác',false));curKB='';save();renderForms();render()};
+document.getElementById('btnReset').onclick=()=>{if(confirm('Đưa toàn bộ mức thưởng và số liệu về mặc định?')){S=macDinh();curKB='A';save();renderForms();renderMeForm();render()}};
+document.getElementById('btnPrint').onclick=()=>{document.querySelectorAll('details').forEach(d=>d.open=true);window.print()};
+document.getElementById('btnCsv').onclick=()=>{const R=window._R;const head=['Người','Phòng ban','Được thưởng chung','Thưởng mã','Quỹ chung','Vượt KPI','Sự kiện','Quản lý','Marketing','Hoa hồng','Giới thiệu','Tăng ca','Tổng phát sinh','Công thức'];
+ const rows=R.ketQua.map(x=>[x.ten,x.phong,x.duocThuongChung?'Có':'Không',x.thuongMa,x.quyChung,x.vuotKPI,x.suKien,x.thuongQL,x.thuongMKT,x.hoaHong,x.gioiThieu,x.tangCaTien,x.tong,x.congThuc.join(' | ')]);
+ const csv='﻿'+[head,...rows].map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='PhatSinh_Thang.csv';a.click()};
+load();renderForms();renderMeForm();render();
+</script></body></html>
